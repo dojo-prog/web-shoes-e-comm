@@ -16,6 +16,7 @@
   "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",
+    "@types/jsonwebtoken": "^9.0.10",
     "@web-shoes-e-comm/shared": "file:../shared",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
