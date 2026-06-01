@@ -1,0 +1,15 @@
+import { z } from "zod";
+import capitalize from "../utils/capitalize";
+
+export const brandSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, { message: "Brand name is required" })
+    .max(30, { message: "Brand name cannot exceed 30 characters" })
+    .transform(capitalize),
+
+  logo_url: z.string().url({ message: "Invalid image URL" }).optional(),
+
+  logo_path: z.string().optional(),
+});
