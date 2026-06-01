@@ -46,3 +46,5 @@ const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
 
   res.status(statusCode).json({ success: false, message, errors });
 };
+
+export default errorMiddleware;
