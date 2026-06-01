@@ -4,7 +4,7 @@ CREATE TABLE orders (
 
   shipping_address jsonb NOT NULL,
 
-  subtotal_amiunt numeric(10,2) NOT NULL, 
+  subtotal_amount numeric(10,2) NOT NULL, 
   tax_amount numeric(10,2) NOT NULL,
   total_amount numeric(10, 2) NOT NULL,
 
