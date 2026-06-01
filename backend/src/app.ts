@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import ENV from "./configs/env";
+import errorMiddleware from "./middlewares/error.middleware";
 
 const app = express();
 
@@ -20,5 +21,6 @@ app.use(cookieParser());
 // Routers
 
 // Error Middleware
+app.use(errorMiddleware);
 
 export default app;
