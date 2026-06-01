@@ -9,3 +9,6 @@ export * from "./schemas/review.validator";
 
 // Types
 export * from "./types/auth.types";
+
+// Util
+export { default as capitalize } from "./utils/capitalize";
