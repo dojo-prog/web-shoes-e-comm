@@ -18,7 +18,7 @@ export const getBrandById = async (brandId: string): Promise<Brand> => {
 
 export const createBrand = async (
   inputs: BrandInput,
-  logo?: File,
+  logo?: Express.Multer.File,
 ): Promise<Brand> => {
   const { name } = inputs;
 
@@ -52,7 +52,7 @@ export const createBrand = async (
 export const updateBrand = async (
   brandId: string,
   inputs: BrandInput,
-  logo?: File,
+  logo?: Express.Multer.File,
 ): Promise<Brand> => {
   const brand = await brandModel.findById(brandId);
 

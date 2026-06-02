@@ -1,4 +1,3 @@
-import { read } from "node:fs";
 import { Controller } from "../../types/handlers";
 import * as brandService from "./brand.service";
 
@@ -26,7 +25,9 @@ export const getBrandById: Controller = async (req, res, next) => {
 
 export const createBrand: Controller = async (req, res, next) => {
   try {
-    const newBrand = await brandService.createBrand(req.body);
+    const logo = req.file;
+
+    const newBrand = await brandService.createBrand(req.body, logo);
 
     res.status(201).json({ success: true, message: "Brand created", newBrand });
   } catch (error) {
@@ -37,10 +38,12 @@ export const createBrand: Controller = async (req, res, next) => {
 export const updateBrand: Controller = async (req, res, next) => {
   try {
     const brandId = req.params.brandId;
+    const logo = req.file;
 
     const updatedBrand = await brandService.updateBrand(
       brandId as string,
       req.body,
+      logo,
     );
 
     res
