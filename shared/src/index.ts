@@ -14,3 +14,4 @@ export * from "./types/category.types";
 
 // Util
 export { default as capitalize } from "./utils/capitalize";
+export { default as generateSlug } from "./utils/generateSlug";
