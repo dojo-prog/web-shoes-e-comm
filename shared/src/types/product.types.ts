@@ -41,7 +41,7 @@ export interface ProductInputs {
   brand_id: string;
   category_id: string;
   name: string;
-  slug: string;
+  slug?: string;
   description: string;
   price: number;
   gender: Gender;
@@ -52,18 +52,25 @@ export interface ProductInputs {
   featured?: boolean;
 }
 
-export interface addProductImagePayload {
-  image_url: string;
-  image_path: string;
-  is_primary: boolean;
+export interface AddProductImagePayload {
+  product_id: string;
 }
 
-export interface addProductVariantInputs {
+export interface UpdateProductImagePayload {
+  id: string;
+  product_id: string;
+  image_url: string;
+  image_path: string;
+  is_primary?: boolean;
+}
+
+export interface AddProductVariantInputs {
+  product_id: string;
   size: string;
   color: string;
   stock_quantity: number;
 }
 
-export interface updateQuantityInputs {
+export interface UpdateQuantityInputs {
   stock_quantity: number;
 }
