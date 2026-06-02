@@ -16,6 +16,7 @@ import {
   updateStock,
 } from "./product.controller";
 import validate from "../../middlewares/validation.middleware";
+import multerUpload from "../../configs/multer";
 
 const router = express.Router();
 
@@ -25,8 +26,20 @@ router.get("/new-arrivals", getNewArrivals);
 router.get("/search", getSearchedProducts);
 
 // Admin Routes
-router.post("/admin", protectRoute, adminRoute, createProduct);
-router.put("/admin/:productId", protectRoute, adminRoute, updateProduct);
+router.post(
+  "/admin",
+  protectRoute,
+  adminRoute,
+  multerUpload.single("thumbnail"),
+  createProduct,
+);
+router.put(
+  "/admin/:productId",
+  protectRoute,
+  adminRoute,
+  multerUpload.single("thumbnail"),
+  updateProduct,
+);
 router.delete("/admin/:productId", protectRoute, adminRoute, deleteProduct);
 
 // Product Images
@@ -34,6 +47,7 @@ router.post(
   "/admin/:productId/images",
   protectRoute,
   adminRoute,
+  multerUpload.array("images"),
   addProductImages,
 );
 router.delete(
