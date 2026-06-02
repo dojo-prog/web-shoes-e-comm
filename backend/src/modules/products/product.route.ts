@@ -1,0 +1,68 @@
+import express from "express";
+import { adminRoute, protectRoute } from "../../middlewares/auth.middleware";
+import {
+  addProductImages,
+  addProductVariant,
+  createProduct,
+  deleteProduct,
+  getAllProducts,
+  getFeaturedProducts,
+  getNewArrivals,
+  getProductById,
+  getSearchedProducts,
+  removeProductImage,
+  removeProductVariant,
+  updateProduct,
+  updateStock,
+} from "./product.controller";
+import validate from "../../middlewares/validation.middleware";
+
+const router = express.Router();
+
+router.get("/", getAllProducts);
+router.get("/featured", getFeaturedProducts);
+router.get("/new-arrivals", getNewArrivals);
+router.get("/search", getSearchedProducts);
+
+// Admin Routes
+router.post("/admin", protectRoute, adminRoute, createProduct);
+router.put("/admin/:productId", protectRoute, adminRoute, updateProduct);
+router.delete("/admin/:productId", protectRoute, adminRoute, deleteProduct);
+
+// Product Images
+router.post(
+  "/admin/:productId/images",
+  protectRoute,
+  adminRoute,
+  addProductImages,
+);
+router.delete(
+  "/admin/images/:imageId",
+  protectRoute,
+  adminRoute,
+  removeProductImage,
+);
+
+//  Product Variants
+router.post(
+  "/admin/:productId/variants",
+  protectRoute,
+  adminRoute,
+  addProductVariant,
+);
+router.patch(
+  "/admin/variants/:variantId",
+  protectRoute,
+  adminRoute,
+  updateStock,
+);
+router.delete(
+  "/admin/variants/:variantId",
+  protectRoute,
+  adminRoute,
+  removeProductVariant,
+);
+
+router.get("/:productId", getProductById);
+
+export default router;
