@@ -5,8 +5,8 @@ INSERT INTO storage.buckets (id, name, public)
 VALUES ('brand-logos', 'brand-logos', true);
 
 INSERT INTO storage.buckets (id, name, public)
-VALUES ('product_thumbnails', 'product_thumbnails', true);
+VALUES ('product-thumbnails', 'product-thumbnails', true);
 
 INSERT INTO storage.buckets (id, name, public)
-VALUES ('product_images', 'product_images', true);
+VALUES ('product-images', 'product-images', true);
 
