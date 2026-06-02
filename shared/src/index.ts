@@ -11,6 +11,7 @@ export * from "./schemas/review.validator";
 export * from "./types/auth.types";
 export * from "./types/brand.types";
 export * from "./types/category.types";
+export * from "./types/product.types";
 
 // Util
 export { default as capitalize } from "./utils/capitalize";
