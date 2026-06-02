@@ -12,6 +12,7 @@ CREATE TABLE products (
   thumbnail_url text,
   thumbnail_path text,
   search_vector tsvector,
+  featured boolean NOT NULL DEFAULT false,
 
   updated_at timestamptz NOT NULL DEFAULT now(),
   created_at timestamptz NOT NULL DEFAULT now()
