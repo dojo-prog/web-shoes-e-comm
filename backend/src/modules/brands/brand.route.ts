@@ -7,12 +7,25 @@ import {
   getBrandById,
   updateBrand,
 } from "./brand.controller";
+import multerUpload from "../../configs/multer";
 
 const router = express.Router();
 
 router.get("/", getAllBrands);
-router.post("/admin", protectRoute, adminRoute, createBrand);
-router.put("/admin/:brandId", protectRoute, adminRoute, updateBrand);
+router.post(
+  "/admin",
+  protectRoute,
+  adminRoute,
+  multerUpload.single("logo"),
+  createBrand,
+);
+router.put(
+  "/admin/:brandId",
+  protectRoute,
+  adminRoute,
+  multerUpload.single("logo"),
+  updateBrand,
+);
 router.delete("/admin/:brandId", protectRoute, adminRoute, deleteBrand);
 router.get("/:brandId", getBrandById);
 
