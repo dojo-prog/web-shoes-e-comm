@@ -15,7 +15,7 @@ export interface FullCartItem {
   variant_id: string;
   size: string;
   color: string;
-  stock_quantity: string;
+  stock_quantity: number;
 
   product_id: string;
   product_name: string;
