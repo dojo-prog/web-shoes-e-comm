@@ -10,6 +10,7 @@ import {
 } from "@web-shoes-e-comm/shared";
 import db from "../../database/db";
 import { Query } from "pg";
+import AppError from "../../utils/AppError";
 
 export const findAll = async (): Promise<Product[]> => {
   const result = await db.query(
@@ -333,6 +334,28 @@ export const removeVariant = async (
     `,
     [variantId],
   );
+
+  return result.rows[0];
+};
+
+export const decrementStock = async (
+  variantId: string,
+  quantity: number,
+): Promise<ProductVariant> => {
+  const result = await db.query(
+    `
+    UPDATE product_variants
+    SET stock_quantity = stock_quantity - $1
+    WHERE id = $2
+      AND stock_quantity >- $1
+    RETURNING *;
+    `,
+    [quantity, variantId],
+  );
+
+  if (result.rowCount === 0) {
+    throw new AppError("Insufficient stock", 400);
+  }
 
   return result.rows[0];
 };
