@@ -8,6 +8,7 @@ const ENV: Record<string, string | undefined> = {
   REFRESH_TOKEN_SECRET: process.env.REFRESH_TOKEN_SECRET,
   SUPABASE_URL: process.env.SUPABASE_URL,
   SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY,
+  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
 };
 
 export default ENV;
