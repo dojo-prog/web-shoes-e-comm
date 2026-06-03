@@ -6,6 +6,7 @@ export * from "./schemas/product.validator";
 export * from "./schemas/product_variant.validator";
 export * from "./schemas/address.validator";
 export * from "./schemas/review.validator";
+export * from "./schemas/cart.validator";
 
 // Types
 export * from "./types/auth.types";
