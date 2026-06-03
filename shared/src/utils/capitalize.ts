@@ -6,4 +6,4 @@ const capitalize = (value: string): string => {
     .join(" ");
 };
 
-export default capitalize;
+export { capitalize };

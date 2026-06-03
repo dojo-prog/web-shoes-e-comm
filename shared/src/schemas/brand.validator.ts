@@ -1,5 +1,5 @@
 import { z } from "zod";
-import capitalize from "../utils/capitalize";
+import { capitalize } from "../utils/capitalize";
 
 export const brandSchema = z.object({
   name: z

@@ -19,5 +19,5 @@ export * from "./types/order.types";
 export * from "./types/review.types";
 
 // Util
-export { default as capitalize } from "./utils/capitalize";
-export { default as generateSlug } from "./utils/generateSlug";
+export * from "./utils/capitalize";
+export * from "./utils/generateSlug";

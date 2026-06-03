@@ -7,4 +7,4 @@ const generateSlug = (value: string): string => {
     .replace(/^-+|-+$/g, "");
 };
 
-export default generateSlug;
+export { generateSlug };

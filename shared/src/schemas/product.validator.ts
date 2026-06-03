@@ -1,5 +1,5 @@
 import { z } from "zod";
-import capitalize from "../utils/capitalize";
+import { capitalize } from "../utils/capitalize";
 
 export const productSchema = z.object({
   brand_id: z.string().uuid({ message: "Invalid brand ID" }),
