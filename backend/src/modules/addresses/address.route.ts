@@ -8,15 +8,17 @@ import {
   setAsDefault,
   updateAddress,
 } from "./address.controller";
+import validate from "../../middlewares/validation.middleware";
+import { addressSchema } from "@web-shoes-e-comm/shared";
 
 const router = express.Router();
 
 router.use(protectRoute);
 
 router.get("/", getAllUserAddress);
-router.post("/", addAddress);
+router.post("/", validate(addressSchema), addAddress);
 router.get("/:addressId", getAddressById);
-router.put("/:addressId", updateAddress);
+router.put("/:addressId", validate(addressSchema), updateAddress);
 router.patch("/:addressId", setAsDefault);
 router.get("/:addressId", removeAddress);
 
