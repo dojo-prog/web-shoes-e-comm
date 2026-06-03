@@ -15,6 +15,7 @@ export * from "./types/product.types";
 export * from "./types/cart.types";
 export * from "./types/address.types";
 export * from "./types/wishlist.types";
+export * from "./types/order.types";
 
 // Util
 export { default as capitalize } from "./utils/capitalize";
