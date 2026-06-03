@@ -6,6 +6,7 @@ import {
   getAllOrders,
   getAllUserOrders,
   getOrderById,
+  stripeWebhook,
   updatePaymentStatus,
 } from "./order.controller";
 
@@ -14,7 +15,8 @@ const router = express.Router();
 router.use(protectRoute);
 
 router.get("/", getAllUserOrders);
-router.post("/checkout", createCheckoutSession);
+router.post("/checkout/session", createCheckoutSession);
+router.post("/webhook/stripe", stripeWebhook);
 
 // Admin routes
 router.get("/admin", adminRoute, getAllOrders);
