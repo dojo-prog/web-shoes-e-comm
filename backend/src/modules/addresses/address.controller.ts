@@ -59,6 +59,26 @@ export const updateAddress: Controller = async (req, res, next) => {
   }
 };
 
+export const setAsDefault: Controller = async (req, res, next) => {
+  try {
+    const user = req.user;
+    const addressId = req.params.addressId as string;
+
+    const updatedAddress = await addressService.setAsDefault(
+      user!.id,
+      addressId,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Address set to default",
+      updatedAddress,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const removeAddress: Controller = async (req, res, next) => {
   try {
     const user = req.user;

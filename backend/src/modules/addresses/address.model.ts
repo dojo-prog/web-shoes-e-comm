@@ -4,6 +4,7 @@ import {
   UpdateAddressInputs,
 } from "@web-shoes-e-comm/shared";
 import db from "../../database/db";
+import AppError from "../../utils/AppError";
 
 export const findAll = async (userId: string): Promise<Address[]> => {
   const result = await db.query(
@@ -107,6 +108,48 @@ export const updateById = async (
   );
 
   return result.rows[0];
+};
+
+export const setDefault = async (
+  userId: string,
+  addressId: string,
+): Promise<Address> => {
+  await db.query("BEGIN");
+
+  try {
+    await db.query(
+      `
+      UPDATE addresses
+      SET is_default = false
+      WHERE user_id = $1;
+      `,
+      [userId],
+    );
+
+    const result = await db.query(
+      `
+      UPDATE addresses
+      SET is_default = true 
+      WHERE id = $1
+        AND user_id = $2
+      RETURNING *;
+    `,
+      [addressId, userId],
+    );
+
+    const updated = result.rows[0];
+
+    if (!updated) {
+      throw new AppError("Address not found", 404);
+    }
+
+    await db.query("COMMIT");
+
+    return updated;
+  } catch (error) {
+    await db.query("ROLLBACK");
+    throw error;
+  }
 };
 
 export const removeById = async (

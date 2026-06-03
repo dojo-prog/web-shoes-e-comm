@@ -5,6 +5,7 @@ import {
   getAddressById,
   getAllUserAddress,
   removeAddress,
+  setAsDefault,
   updateAddress,
 } from "./address.controller";
 
@@ -16,6 +17,7 @@ router.get("/", getAllUserAddress);
 router.post("/", addAddress);
 router.get("/:addressId", getAddressById);
 router.put("/:addressId", updateAddress);
+router.patch("/:addressId", setAsDefault);
 router.get("/:addressId", removeAddress);
 
 export default router;

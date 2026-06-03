@@ -64,6 +64,13 @@ export const updateAddress = async (
   return await addressModel.updateById(userId, addressId, modified);
 };
 
+export const setAsDefault = async (
+  userId: string,
+  addressId: string,
+): Promise<Address> => {
+  return await addressModel.setDefault(userId, addressId);
+};
+
 export const removeAddress = async (
   userId: string,
   addressId: string,
