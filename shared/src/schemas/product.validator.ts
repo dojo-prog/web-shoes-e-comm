@@ -16,14 +16,8 @@ export const productSchema = z.object({
   slug: z
     .string()
     .trim()
-    .min(1, { message: "Slug is required" })
     .max(160, { message: "Slug cannot exceed 160 characters" })
-    .transform((val) =>
-      val
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, ""),
-    ),
+    .optional(),
 
   description: z.string().trim().min(1, { message: "Description is required" }),
 
@@ -41,4 +35,34 @@ export const productSchema = z.object({
     .optional(),
 
   thumbnail_path: z.string().optional(),
+
+  featured: z.boolean().optional(),
+});
+
+export const addProductVariantSchema = z.object({
+  product_id: z.string().uuid({ message: "Invalid product ID" }),
+
+  size: z
+    .string()
+    .min(1, { message: "Size is required" })
+    .max(10, { message: "Size text is too long" }),
+
+  color: z
+    .string()
+    .min(1, { message: "Color is required" })
+    .max(50, { message: "Color text is too long" }),
+
+  stock_quantity: z.coerce
+    .number()
+    .int({ message: "Stock must be a whole number" })
+    .min(0, { message: "Stock quantity cannot be negative" })
+    .max(999999, { message: "Stock level too high" }),
+});
+
+export const updateStockQuantitySchema = z.object({
+  stock_quantity: z.coerce
+    .number()
+    .int({ message: "Stock must be a whole number" })
+    .min(0, { message: "Stock quantity cannot be negative" })
+    .max(999999, { message: "Stock level too high" }),
 });
