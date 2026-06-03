@@ -10,6 +10,9 @@ CREATE TABLE orders (
 
 	status text DEFAULT 'processing', -- processing, shipping, delivered, completed  
 	payment_status text DEFAULT 'pending', -- pending, paid, failed, refunded
+
+  stripe_session_id text,
+  stripe_payment_intent_id text,
 	
 	placed_at timestamptz DEFAULT now(),
 	delivered_at timestamptz,
