@@ -12,6 +12,6 @@ export const categorySchema = z.object({
   slug: z
     .string()
     .trim()
-    .min(1, { message: "Category slug is required" })
-    .max(100, { message: "Category slug cannot exceed 100 characters" }),
+    .max(100, { message: "Category slug cannot exceed 100 characters" })
+    .optional(),
 });
