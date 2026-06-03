@@ -9,7 +9,7 @@ export const brandSchema = z.object({
     .max(30, { message: "Brand name cannot exceed 30 characters" })
     .transform(capitalize),
 
-  logo_url: z.string().url({ message: "Invalid image URL" }).optional(),
+  logo_url: z.string().url({ message: "Invalid image URL" }).nullable(),
 
-  logo_path: z.string().optional(),
+  logo_path: z.string().nullable(),
 });
