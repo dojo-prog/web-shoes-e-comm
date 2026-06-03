@@ -31,7 +31,7 @@ app.use(cookieParser());
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/brands", brandRouter);
 app.use("/api/v1/categories", categoryRouter);
-app.use("/api/v1/product", productRouter);
+app.use("/api/v1/products", productRouter);
 app.use("/api/v1/carts", cartRouter);
 app.use("/api/v1/wishlists", wishlistRouter);
 app.use("/api/v1/addresses", addressRouter);
