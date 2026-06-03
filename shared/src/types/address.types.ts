@@ -1,4 +1,5 @@
-import { extend } from "zod/mini";
+import { z } from "zod";
+import { addressSchema } from "../schemas/address.validator";
 
 export interface Address {
   id: string;
@@ -16,15 +17,6 @@ export interface Address {
   created_at: string;
 }
 
-export interface AddAddressInputs {
-  receiver_name: string;
-  phone: string;
-  region: string;
-  province: string;
-  city: string;
-  barangay: string;
-  postal_code: string;
-  street_address: string;
-}
+export type AddAddressInputs = z.infer<typeof addressSchema>;
 
 export interface UpdateAddressInputs extends AddAddressInputs {}
