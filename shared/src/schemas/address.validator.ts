@@ -1,8 +1,6 @@
 import { z } from "zod";
 
 export const addressSchema = z.object({
-  user_id: z.string().uuid({ message: "Invalid user ID" }),
-
   receiver_name: z
     .string()
     .trim()
@@ -32,6 +30,4 @@ export const addressSchema = z.object({
     .trim()
     .min(1, { message: "Street address is required" })
     .max(255, { message: "Street address too long" }),
-
-  is_default: z.boolean().default(false),
 });
