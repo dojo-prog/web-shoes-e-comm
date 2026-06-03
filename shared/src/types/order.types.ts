@@ -44,15 +44,11 @@ export type OrderStatus = "processing" | "shipped" | "delivered" | "completed";
 export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
 
 export interface CreateOrderInputs {
-  user_id: string;
   shipping_address: string;
-
-  subtotal_amount: number | null;
-  tax_amount: number | null;
-  total_amount: number | null;
-
-  status?: OrderStatus;
-  payment_status?: PaymentStatus;
+  total_amount: string;
+  payment_status: PaymentStatus;
+  stripe_session_id: string | null;
+  stripe_payment_intent_id: string | null;
 }
 
 export interface CreateOrderItemInputs {
