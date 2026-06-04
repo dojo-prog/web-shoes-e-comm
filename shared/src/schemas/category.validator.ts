@@ -1,6 +1,13 @@
 import { z } from "zod";
 import { capitalize } from "../utils/capitalize";
 
+export const CategorySchema = z.object({
+  id: z.string().uuid(),
+  name: z.string(),
+  slig: z.string(),
+  created_at: z.string(),
+});
+
 export const CategoryInputSchema = z.object({
   name: z
     .string()
