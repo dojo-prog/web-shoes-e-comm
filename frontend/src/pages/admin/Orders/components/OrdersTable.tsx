@@ -13,7 +13,7 @@ const OrdersTable = () => {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[900px] border-collapse text-left align-middle">
+        <table className="w-full min-w-225 border-collapse text-left align-middle">
           <thead>
             <tr className="border-b border-gray-100 bg-gray-50/70 backdrop-blur-sm">
               {headers.map((header, index) => (
@@ -41,7 +41,7 @@ const OrdersTable = () => {
               {/* Customer */}
               <td className="px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gray-100 to-gray-200 text-xs font-semibold text-gray-700 ring-1 ring-gray-200/50">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-gray-100 to-gray-200 text-xs font-semibold text-gray-700 ring-1 ring-gray-200/50">
                     JD
                   </div>
                   <div className="flex flex-col min-w-0">
