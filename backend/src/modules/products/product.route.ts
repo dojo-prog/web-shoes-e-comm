@@ -18,9 +18,9 @@ import {
 import validate from "../../middlewares/validation.middleware";
 import multerUpload from "../../configs/multer";
 import {
-  addProductVariantSchema,
-  productSchema,
-  updateStockQuantitySchema,
+  AddProductVariantSchema,
+  ProductInputSchema,
+  UpdateStockQuantitySchema,
 } from "@web-shoes-e-comm/shared";
 
 const router = express.Router();
@@ -35,7 +35,7 @@ router.post(
   "/admin",
   protectRoute,
   adminRoute,
-  validate(productSchema),
+  validate(ProductInputSchema),
   multerUpload.single("thumbnail"),
   createProduct,
 );
@@ -43,7 +43,7 @@ router.put(
   "/admin/:productId",
   protectRoute,
   adminRoute,
-  validate(productSchema),
+  validate(ProductInputSchema),
   multerUpload.single("thumbnail"),
   updateProduct,
 );
@@ -69,14 +69,14 @@ router.post(
   "/admin/:productId/variants",
   protectRoute,
   adminRoute,
-  validate(addProductVariantSchema),
+  validate(AddProductVariantSchema),
   addProductVariant,
 );
 router.patch(
   "/admin/variants/:variantId",
   protectRoute,
   adminRoute,
-  validate(updateStockQuantitySchema),
+  validate(UpdateStockQuantitySchema),
   updateStock,
 );
 router.delete(

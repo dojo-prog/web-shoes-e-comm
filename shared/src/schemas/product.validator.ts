@@ -1,7 +1,47 @@
 import { z } from "zod";
 import { capitalize } from "../utils/capitalize";
 
-export const productSchema = z.object({
+export const ProductStatusSchema = z.enum(["active", "inactive"]);
+
+export const GenderSchema = z.enum(["men", "women", "unisex"]);
+
+export const ProductSchema = z.object({
+  id: z.string().uuid(),
+  brand_id: z.string().uuid(),
+  category_id: z.string().uuid(),
+  name: z.string(),
+  slug: z.string(),
+  description: z.string(),
+  price: z.coerce.number(),
+  gender: GenderSchema,
+  status: ProductStatusSchema,
+  thumbnail_url: z.string().nullable(),
+  thumbnail_path: z.string().nullable(),
+  search_vector: z.string().nullable(),
+  featured: z.boolean(),
+  updated_at: z.string(),
+  created_at: z.string(),
+});
+
+export const ProductImageSchema = z.object({
+  id: z.string().uuid(),
+  product_id: z.string().uuid(),
+  image_url: z.string(),
+  image_path: z.string(),
+  is_primary: z.boolean(),
+  created_at: z.string(),
+});
+
+export const ProductVariantSchema = z.object({
+  id: z.string().uuid(),
+  product_id: z.string().uuid(),
+  size: z.string(),
+  color: z.string(),
+  stock_quantity: z.coerce.number().int(),
+  created_at: z.string(),
+});
+
+export const ProductInputSchema = z.object({
   brand_id: z.string().uuid({ message: "Invalid brand ID" }),
 
   category_id: z.string().uuid({ message: "Invalid category ID" }),
@@ -39,7 +79,7 @@ export const productSchema = z.object({
   featured: z.boolean().optional(),
 });
 
-export const addProductVariantSchema = z.object({
+export const AddProductVariantSchema = z.object({
   product_id: z.string().uuid({ message: "Invalid product ID" }),
 
   size: z
@@ -59,7 +99,7 @@ export const addProductVariantSchema = z.object({
     .max(999999, { message: "Stock level too high" }),
 });
 
-export const updateStockQuantitySchema = z.object({
+export const UpdateStockQuantitySchema = z.object({
   stock_quantity: z.coerce
     .number()
     .int({ message: "Stock must be a whole number" })
