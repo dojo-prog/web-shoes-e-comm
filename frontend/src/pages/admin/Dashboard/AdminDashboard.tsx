@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import DashboardHeader from "./sections/DashboardHeader";
 import DashboardSummaryCard from "./components/DashboardSummaryCard";
+import RecentOrdersTable from "./components/RecentOrdersTable";
 
 const summaryCards = [
   { title: "Total Sales", value: "₱123,430.00", Icon: BanknoteIcon },
@@ -29,6 +30,8 @@ const AdminDashboard = () => {
           />
         ))}
       </div>
+
+      <RecentOrdersTable />
     </div>
   );
 };
