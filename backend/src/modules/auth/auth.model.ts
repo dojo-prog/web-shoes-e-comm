@@ -1,4 +1,4 @@
-import { ResgisterInputs, User } from "@web-shoes-e-comm/shared";
+import { RegisterInputs, User } from "@web-shoes-e-comm/shared";
 import db from "../../database/db";
 
 export const findByEmail = async (
@@ -17,7 +17,7 @@ export const findByEmail = async (
 };
 
 export const create = async (
-  userData: Partial<ResgisterInputs>,
+  userData: Partial<RegisterInputs>,
 ): Promise<User> => {
   const { fname, lname, email, password } = userData;
 

@@ -1,7 +1,7 @@
 import {
   capitalize,
   LoginInputs,
-  ResgisterInputs,
+  RegisterInputs,
   User,
 } from "@web-shoes-e-comm/shared";
 import * as authModel from "./auth.model";
@@ -13,7 +13,7 @@ import {
 } from "../../utils/generateAuthTokens";
 
 export const register = async (
-  inputs: ResgisterInputs,
+  inputs: RegisterInputs,
 ): Promise<{ user: User; accessToken: string; refreshToken: string }> => {
   const { fname, lname, email, password } = inputs;
 
