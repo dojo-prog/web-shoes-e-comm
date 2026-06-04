@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { categorySchema } from "../schemas/category.validator";
+import { CategoryInputSchema } from "../schemas/category.validator";
 
 export interface Category {
   id: string;
@@ -13,4 +13,4 @@ export interface Category {
 //   slug?: string;
 // }
 
-export type CategoryInput = z.infer<typeof categorySchema>;
+export type CategoryInput = z.infer<typeof CategoryInputSchema>;

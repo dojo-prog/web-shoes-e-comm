@@ -8,7 +8,7 @@ import {
   updateCategory,
 } from "./category.controller";
 import validate from "../../middlewares/validation.middleware";
-import { categorySchema } from "@web-shoes-e-comm/shared";
+import { CategoryInputSchema } from "@web-shoes-e-comm/shared";
 
 const router = express.Router();
 
@@ -17,14 +17,14 @@ router.post(
   "/admin",
   protectRoute,
   adminRoute,
-  validate(categorySchema),
+  validate(CategoryInputSchema),
   createCategory,
 );
 router.put(
   "/admin/:categoryId",
   protectRoute,
   adminRoute,
-  validate(categorySchema),
+  validate(CategoryInputSchema),
   updateCategory,
 );
 router.delete("/admin/:categoryId", protectRoute, adminRoute, deleteCategory);
