@@ -1,5 +1,5 @@
 import { LogOutIcon } from "lucide-react";
-import { sidebarTabs } from "../../constants/admin.contants";
+import { sidebarTabs } from "../../../constants/admin.contants";
 import AdminSidebarTab from "./AdminSidebarTab";
 
 const Sidebar = () => {

@@ -1,6 +1,6 @@
-import AdminDashboard from "../../pages/admin/AdminDashboard";
-import AdminOrders from "../../pages/admin/AdminOrders";
-import AdminProducts from "../../pages/admin/AdminProducts";
+import AdminDashboard from "../../pages/admin/Dashboard/AdminDashboard";
+import AdminOrders from "../../pages/admin/Orders/AdminOrders";
+import AdminProducts from "../../pages/admin/Products/AdminProducts";
 
 export const adminRoutes = [
   { index: true, element: <AdminDashboard /> },

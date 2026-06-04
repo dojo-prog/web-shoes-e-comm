@@ -1,4 +1,4 @@
-import DashboardHeader from "../../components/admin/dashboard/DashboardHeader";
+import DashboardHeader from "./sections/DashboardHeader";
 
 const AdminDashboard = () => {
   return (

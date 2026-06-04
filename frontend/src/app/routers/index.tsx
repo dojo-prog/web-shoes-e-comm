@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { AdminLayout } from "../../layots/AdminLayout";
 import { adminRoutes } from "./admin.routes";
+import { AdminLayout } from "../../layouts/AdminLayout/AdminLayout";
 
 const AppRouter = () => {
   return (
