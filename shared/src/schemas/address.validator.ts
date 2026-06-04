@@ -1,5 +1,21 @@
 import { z } from "zod";
 
+export const AddressSchema = z.object({
+  id: z.string().uuid(),
+  user_id: z.string().uuid(),
+  receiver_name: z.string(),
+  phone: z.string(),
+  region: z.string(),
+  province: z.string(),
+  city: z.string(),
+  barangay: z.string(),
+  postal_code: z.string(),
+  street_address: z.string(),
+  is_default: z.boolean(),
+  updated_at: z.string(),
+  created_at: z.string(),
+});
+
 export const AddressInputSchema = z.object({
   receiver_name: z
     .string()
