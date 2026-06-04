@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* --- Brand & Surface Colors --- */
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #131b2e;
+  --color-on-primary-container: #7c839b;
+
+  --color-secondary: #0058be; /* Electric Blue */
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #2170e4;
+  --color-on-secondary-container: #fefcff;
+
+  --color-tertiary: #000000;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #271901;
+  --color-on-tertiary-container: #98805d;
+
+  --color-surface: #f7f9fb;
+  --color-surface-dim: #d8dadc;
+  --color-surface-bright: #f7f9fb;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #45464d;
+  --color-surface-variant: #e0e3e5;
+
+  --color-inverse-surface: #2d3133;
+  --color-inverse-on-surface: #eff1f3;
+
+  --color-outline: #76777d;
+  --color-outline-variant: #c6c6cd;
+
+  --color-background: #f7f9fb;
+  --color-on-background: #191c1e;
+
+  /* Errors */
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Fixed & Neutral Overrides Mentioned in Spec */
+  --color-accent-orange: #ff5a00; /* Inferred energetic "Buy" color from text */
+  --color-neutral-slate: #f8fafc; /* Admin row zebra / slate neutral */
+  --color-card-border: #e2e8f0;
+  --color-input-border: #cbd5e1;
+
+  /* --- Typography --- */
+  --font-display: "Montserrat", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  /* --- Border Radius (Shapes) --- */
+  --radius-sm: 0.25rem; /* 4px - tags/badges */
+  --radius-md: 0.5rem; /* 8px - DEFAULT buttons/inputs/cards */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px - modals/sections */
+  --radius-2xl: 1.5rem; /* 24px */
+
+  /* --- Spacing & Layout --- */
+  --spacing-base: 8px;
+  --spacing-gutter: 24px;
+  --spacing-stack-sm: 4px;
+  --spacing-stack-md: 16px;
+  --spacing-stack-lg: 32px;
+  --spacing-sidebar: 280px;
+}
+
+/* --- Typography Rule Adjustments & Utilities --- */
+@utility text-display-lg {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@utility text-headline-lg {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  @variant max-md {
+    font-size: 32px;
+  }
+}
+
+@utility text-headline-md {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@utility text-body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@utility text-body-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@utility text-label-md {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* --- Component Visual Frameworks --- */
+
+/* Buttons */
+@utility btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  &:hover {
+    background-color: #1a233a; /* Slightly lightened variation of pure dark navy */
+  }
+}
+
+@utility btn-cta {
+  background-color: var(--color-accent-orange);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+  &:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+  }
+}
+
+@utility btn-ghost {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+  }
+}
+
+/* Product Cards & Depth */
+@utility product-card {
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  border: 1px solid var(--color-card-border);
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.04); /* Level 1 Canvas depth */
+  transition:
+    box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.08); /* Level 2 Interaction depth */
+  }
+}
+
+/* Form Controls */
+@utility input-field {
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background-color: #ffffff;
+  font-family: var(--font-sans);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(0, 88, 190, 0.15);
+  }
+}
+
+/* Modal Overlay Depth Level 3 */
+@utility overlay-modal {
+  backdrop-filter: blur(12px);
+  box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.12);
+}
