@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { brandSchema } from "../schemas/brand.validator";
+import { BrandInputSchema } from "../schemas/brand.validator";
 
 export interface Brand {
   id: string;
@@ -9,4 +9,4 @@ export interface Brand {
   created_at: string;
 }
 
-export type BrandInput = z.infer<typeof brandSchema>;
+export type BrandInput = z.infer<typeof BrandInputSchema>;

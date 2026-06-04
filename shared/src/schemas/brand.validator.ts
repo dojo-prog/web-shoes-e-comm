@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { capitalize } from "../utils/capitalize";
 
-export const brandSchema = z.object({
+export const BrandInputSchema = z.object({
   name: z
     .string()
     .trim()
