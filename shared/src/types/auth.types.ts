@@ -1,23 +1,12 @@
-export interface User {
-  id: string;
-  fname: string;
-  lname: string;
-  email: string;
-  avatar_url: string | null;
-  avatar_path: string | null;
-  role: string;
-  phone: string;
-  updated_at: string;
-  created_at: string;
-}
+import { z } from "zod";
+import {
+  LoginSchema,
+  RegisterSchema,
+  UserSchema,
+} from "../schemas/auth.validator";
 
-export interface LoginInputs {
-  email: string;
-  password: string;
-}
+export type User = z.infer<typeof UserSchema>;
 
-export interface ResgisterInputs extends LoginInputs {
-  fname: string;
-  lname: string;
-  confirm_password: string;
-}
+export type LoginInputs = z.infer<typeof LoginSchema>;
+
+export type RegisterInputs = z.infer<typeof RegisterSchema>;

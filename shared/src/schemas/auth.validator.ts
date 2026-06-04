@@ -1,5 +1,18 @@
 import { z } from "zod";
 
+export const UserSchema = z.object({
+  id: z.string(),
+  fname: z.string(),
+  lname: z.string(),
+  email: z.string(),
+  avatar_url: z.string().nullable(),
+  avatar_path: z.string().nullable(),
+  role: z.string(),
+  phone: z.string(),
+  updated_at: z.string(),
+  created_at: z.string(),
+});
+
 export const RegisterSchema = z
   .object({
     fname: z
