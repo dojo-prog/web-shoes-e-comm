@@ -1,6 +1,9 @@
 import Stripe from "stripe";
 import { Controller } from "../../types/handlers";
 import * as orderService from "./order.service";
+import AppError from "../../utils/AppError";
+import stripe from "../../configs/stripe";
+import ENV from "../../configs/env";
 
 export const getAllUserOrders: Controller = async (req, res, next) => {
   try {
@@ -42,7 +45,42 @@ export const createCheckoutSession: Controller = async (req, res, next) => {
   }
 };
 
-export const stripeWebhook: Controller = async (req, res, next) => {};
+export const stripeWebhook: Controller = async (req, res, next) => {
+  try {
+    const signature = req.headers["stripe-signature"];
+
+    if (!signature) {
+      throw new AppError("Missing stripe signature", 400);
+    }
+
+    if (!ENV.STRIPE_WEBHOOK_SECRET) {
+      throw new AppError("Missing stripe webhook secret env", 500);
+    }
+
+    const event = stripe.webhooks.constructEvent(
+      req.body,
+      signature,
+      ENV.STRIPE_WEBHOOK_SECRET,
+    );
+
+    switch (event.type) {
+      case "checkout.session.completed": {
+        const session = event.data.object;
+
+        await orderService.handleCheckoutCompleted(session);
+
+        break;
+      }
+
+      default:
+        break;
+    }
+
+    res.status(200).json({ recieved: true });
+  } catch (error) {
+    next(error);
+  }
+};
 
 // Admin endpoints
 export const getAllOrders: Controller = async (req, res, next) => {
