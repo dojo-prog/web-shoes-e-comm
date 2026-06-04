@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const addressSchema = z.object({
+export const AddressInputSchema = z.object({
   receiver_name: z
     .string()
     .trim()
