@@ -94,9 +94,7 @@ export const createCheckoutSession = async (
   return session;
 };
 
-export const handleCheckoutCompleted = async (
-  session: CheckoutSession,
-): Promise<void> => {
+export const handleCheckoutCompleted = async (session: any): Promise<void> => {
   const user_id = session.metadata?.user_id;
   const address_id = session.metadata?.address_id;
 
