@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const registerSchema = z
+export const RegisterSchema = z
   .object({
     fname: z
       .string()
@@ -34,7 +34,7 @@ export const registerSchema = z
     path: ["confirm_password"],
   });
 
-export const loginSchema = z.object({
+export const LoginSchema = z.object({
   email: z
     .string()
     .trim()
