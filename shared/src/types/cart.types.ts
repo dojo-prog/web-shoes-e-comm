@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { ProductStatus } from "./product.types";
 import {
-  addItemSchema,
-  updateItemQuantitySchema,
+  AddItemSchema,
+  UpdateItemQuantitySchema,
 } from "../schemas/cart.validator";
 
 export interface BaseCartItem {
@@ -36,6 +36,6 @@ export interface FullCartItem {
   category_name: string;
 }
 
-export type AddCartItemInputs = z.infer<typeof addItemSchema>;
+export type AddCartItemInputs = z.infer<typeof AddItemSchema>;
 
-export type UpdateItemQuantityInputs = z.infer<typeof updateItemQuantitySchema>;
+export type UpdateItemQuantityInputs = z.infer<typeof UpdateItemQuantitySchema>;

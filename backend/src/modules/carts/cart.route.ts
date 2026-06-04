@@ -10,8 +10,8 @@ import {
 } from "./cart.controller";
 import validate from "../../middlewares/validation.middleware";
 import {
-  addItemSchema,
-  updateItemQuantitySchema,
+  AddItemSchema,
+  UpdateItemQuantitySchema,
 } from "@web-shoes-e-comm/shared";
 
 const router = express.Router();
@@ -19,10 +19,10 @@ const router = express.Router();
 router.use(protectRoute);
 
 router.get("/", getUserCartItems);
-router.post("/items", validate(addItemSchema), addItem);
+router.post("/items", validate(AddItemSchema), addItem);
 router.patch(
   '/items/:itemId"',
-  validate(updateItemQuantitySchema),
+  validate(UpdateItemQuantitySchema),
   updateItemQuantity,
 );
 router.delete("/items/:itemId", removeItem);

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const addItemSchema = z.object({
+export const AddItemSchema = z.object({
   product_variant_id: z
     .string()
     .uuid({ message: "Invalid product variant ID" }),
@@ -11,7 +11,7 @@ export const addItemSchema = z.object({
     .positive({ message: "Quantity cannot be negative" }),
 });
 
-export const updateItemQuantitySchema = z.object({
+export const UpdateItemQuantitySchema = z.object({
   quantity: z.coerce
     .number()
     .int({ message: "Quantity must be a whole number" })
