@@ -3,7 +3,7 @@ import Sidebar from "./components/Sidebar";
 
 export const AdminLayout = () => {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background">
       <div className="flex h-screen">
         {/* Sidebar */}
         <aside className="w-64 shrink-0 border-r border-gray-200 bg-white">
