@@ -10,9 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@web-shoes-e-comm/shared": "file:../shared",
     "@tailwindcss/vite": "^4.3.0",
+    "@web-shoes-e-comm/shared": "file:../shared",
     "axios": "^1.17.0",
+    "lucide-react": "^1.17.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.16.0",
