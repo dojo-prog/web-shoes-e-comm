@@ -73,8 +73,8 @@ export const CreateOrderItemInputSchema = z.object({
   product_variant_id: z.string().uuid(),
   product_name: z.string().uuid(),
   product_price: z.coerce.number(),
-  product_size: z.string().uuid(),
-  product_color: z.string().uuid(),
+  selected_size: z.string().uuid(),
+  selected_color: z.string().uuid(),
   quantity: z.coerce.number().int(),
   subtotal: z.coerce.number(),
 });
