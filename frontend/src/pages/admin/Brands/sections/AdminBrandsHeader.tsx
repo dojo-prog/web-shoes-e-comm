@@ -2,8 +2,7 @@ import { PlusIcon } from "lucide-react";
 import useModalStore from "../../../../features/ui/store/modal.store";
 
 const AdminBrandsHeader = () => {
-  // TODO switch to brand modal
-  const { openProductModal } = useModalStore();
+  const { openBrandModal } = useModalStore();
 
   return (
     <div className="flex items-center justify-between mb-6">
@@ -18,7 +17,7 @@ const AdminBrandsHeader = () => {
       <button
         type="button"
         className="h-12 px-4 bg-secondary hover:bg-secondary-container flex items-center text-on-secondary rounded-md cursor-pointer transition-colors"
-        onClick={() => openProductModal()}
+        onClick={() => openBrandModal()}
       >
         <PlusIcon className="mr-3" />
         <span className="text-sm font-bold">Add New Brand</span>
