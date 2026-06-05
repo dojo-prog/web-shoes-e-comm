@@ -8,6 +8,7 @@ import {
 import AdminDashboard from "../../pages/admin/Dashboard/AdminDashboard";
 import AdminOrders from "../../pages/admin/Orders/AdminOrders";
 import AdminProducts from "../../pages/admin/Products/AdminProducts";
+import AdminBrands from "../../pages/admin/Brands/AdminBrands";
 
 export const adminRoutes = [
   {
@@ -19,7 +20,7 @@ export const adminRoutes = [
   },
   {
     path: "/admin/brands",
-    element: <AdminProducts />,
+    element: <AdminBrands />,
     title: "Brands",
     Icon: DicesIcon,
   },
