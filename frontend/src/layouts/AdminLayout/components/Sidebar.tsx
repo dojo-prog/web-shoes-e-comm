@@ -1,8 +1,11 @@
 import { LogOutIcon } from "lucide-react";
 import { sidebarTabs } from "../../../constants/admin.contants";
 import AdminSidebarTab from "./AdminSidebarTab";
+import useAuthStore from "../../../features/auth/store/auth.store";
 
 const Sidebar = () => {
+  const { logout } = useAuthStore();
+
   return (
     <div className="h-screen p-4 flex flex-col">
       <div className="mb-5">
@@ -19,7 +22,10 @@ const Sidebar = () => {
 
       {/* Button Actions */}
       <div className="mt-4 border-t border-gray-200 pt-4">
-        <button className="h-10 w-full px-4 flex items-center justify-start gap-2 rounded-md font-bold text-xs text-neutral-500 hover:bg-neutral-200 transition-colors duration-150 cursor-pointer">
+        <button
+          className="h-10 w-full px-4 flex items-center justify-start gap-2 rounded-md font-bold text-xs text-neutral-500 hover:bg-neutral-200 transition-colors duration-150 cursor-pointer"
+          onClick={logout}
+        >
           <LogOutIcon size={20} />
           Logout
         </button>

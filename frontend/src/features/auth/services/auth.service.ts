@@ -15,6 +15,8 @@ export const login = async (inputs: LoginInputs): Promise<User> => {
   return res.data.user;
 };
 
-export const logout = async () => {};
+export const logout = async (): Promise<void> => {
+  await axios.post("auth/logout");
+};
 
 export const refreshAccess = async () => {};

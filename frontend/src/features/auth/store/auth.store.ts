@@ -43,7 +43,19 @@ const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
-  logout: async () => {},
+  logout: async () => {
+    try {
+      await authService.logout();
+
+      toast.success("Logout successful");
+      set({ user: null });
+    } catch (error) {
+      const message = getErrorMessage(error);
+
+      toast.error(message);
+      console.error("logout error:", { error, message });
+    }
+  },
 
   refreshAccess: async () => {},
 }));
