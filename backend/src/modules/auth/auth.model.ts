@@ -27,7 +27,7 @@ export const create = async (
       fname, 
       lname,
       email,
-      hash_password, 
+      hash_password
     ) 
     VALUES ($1, $2, $3, $4)
     RETURNING 
