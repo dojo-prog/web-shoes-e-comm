@@ -10,6 +10,7 @@ const useProductStore = create<ProductState>((set, get) => ({
   loading: false,
 
   fetchAllProducts: async () => {
+    set({ fetchingProducts: true });
     try {
       const products = await productService.fetchAllProducts();
 
@@ -18,6 +19,8 @@ const useProductStore = create<ProductState>((set, get) => ({
       const message = getErrorMessage(error);
 
       console.error("fetchAllProducts error", { error, message });
+    } finally {
+      set({ fetchingProducts: false });
     }
   },
 
