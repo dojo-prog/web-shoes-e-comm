@@ -2,8 +2,12 @@ import AdminProductsHeader from "./sections/AdminProductsHeader";
 import Searchbox from "./components/Searchbox";
 import FilterSelection from "./components/FilterSelection";
 import ProductsTable from "./components/ProductsTable";
+import useModalStore from "../../../features/ui/store/modal.store";
+import ProductModal from "./components/ProductModal";
 
 const AdminProducts = () => {
+  const { productModalOpen } = useModalStore();
+
   return (
     <div className="h-full w-full">
       <AdminProductsHeader />
@@ -15,6 +19,8 @@ const AdminProducts = () => {
       </div>
 
       <ProductsTable />
+
+      {productModalOpen && <ProductModal />}
     </div>
   );
 };
