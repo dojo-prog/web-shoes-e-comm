@@ -7,7 +7,11 @@ export const fetchAllProducts = async (): Promise<Product[]> => {
   return res.data.products;
 };
 
-export const createProduct = async (inputs: ProductInputs) => {};
+export const createProduct = async (inputs: ProductInputs) => {
+  const res = await axios.post("/admin", inputs);
+
+  return res.data.newProduct;
+};
 
 export const updateProduct = async (
   productId: string,
