@@ -11,6 +11,7 @@ const useAuthStore = create<AuthState>((set, get) => ({
   loading: false,
 
   checkAuth: async () => {
+    set({ checkingAuth: true });
     try {
       const user = await authService.checkAuth();
 
@@ -57,7 +58,16 @@ const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
 
-  refreshAccess: async () => {},
+  refreshAccess: async () => {
+    try {
+      await authService.refreshAccess();
+      get().checkAuth();
+    } catch (error) {
+      const message = getErrorMessage(error);
+
+      console.error("refreshAccess error:", { error, message });
+    }
+  },
 }));
 
 export default useAuthStore;

@@ -19,4 +19,6 @@ export const logout = async (): Promise<void> => {
   await axios.post("auth/logout");
 };
 
-export const refreshAccess = async () => {};
+export const refreshAccess = async (): Promise<void> => {
+  await axios.post("auth/refresh");
+};
