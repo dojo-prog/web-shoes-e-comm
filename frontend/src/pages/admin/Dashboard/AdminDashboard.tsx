@@ -12,17 +12,18 @@ import { useEffect } from "react";
 
 const AdminDashboard = () => {
   const { fetchDashboardSummary, summaryData } = useDashboardStore();
-  const { totalSales, activeProducts, totalOrders, activeUsers } = summaryData;
+  const { total_sales, active_products, total_orders, active_users } =
+    summaryData;
 
   useEffect(() => {
     fetchDashboardSummary();
   }, []);
 
   const summaryCards = [
-    { title: "Total Sales", value: `₱${totalSales}`, Icon: BanknoteIcon },
-    { title: "Active Products", value: activeProducts, Icon: SportShoeIcon },
-    { title: "Total Orders", value: totalOrders, Icon: Package2Icon },
-    { title: "Active Users", value: activeUsers, Icon: UserIcon },
+    { title: "Total Sales", value: `₱${total_sales}`, Icon: BanknoteIcon },
+    { title: "Active Products", value: active_products, Icon: SportShoeIcon },
+    { title: "Total Orders", value: total_orders, Icon: Package2Icon },
+    { title: "Active Users", value: active_users, Icon: UserIcon },
   ];
 
   return (

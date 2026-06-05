@@ -5,19 +5,19 @@ import * as dashboardService from "../service/dashboard.service";
 
 const useDashboardStore = create<DashboardState>((set, get) => ({
   summaryData: {
-    totalSales: 0,
-    activeProducts: 0,
-    totalOrders: 0,
-    activeUsers: 0,
+    total_sales: 0,
+    active_products: 0,
+    total_orders: 0,
+    active_users: 0,
   },
 
   fetchDashboardSummary: async () => {
     try {
-      const { totalSales, activeProducts, totalOrders, activeUsers } =
+      const dashboardSummaryData =
         await dashboardService.fetchDashboardSummary();
 
       set({
-        summaryData: { totalSales, activeProducts, totalOrders, activeUsers },
+        summaryData: dashboardSummaryData,
       });
     } catch (error) {
       const message = getErrorMessage(error);
