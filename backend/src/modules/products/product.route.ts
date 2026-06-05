@@ -3,6 +3,7 @@ import { adminRoute, protectRoute } from "../../middlewares/auth.middleware";
 import {
   addProductImages,
   addProductVariant,
+  countProducts,
   createProduct,
   deleteProduct,
   getAllProducts,
@@ -19,6 +20,7 @@ import validate from "../../middlewares/validation.middleware";
 import multerUpload from "../../configs/multer";
 import {
   AddProductVariantSchema,
+  ProductFiltersSchema,
   ProductInputSchema,
   UpdateStockQuantitySchema,
 } from "@web-shoes-e-comm/shared";
@@ -38,6 +40,13 @@ router.post(
   validate(ProductInputSchema),
   multerUpload.single("thumbnail"),
   createProduct,
+);
+router.get(
+  "/admin/count",
+  protectRoute,
+  adminRoute,
+  validate(ProductFiltersSchema),
+  countProducts,
 );
 router.put(
   "/admin/:productId",

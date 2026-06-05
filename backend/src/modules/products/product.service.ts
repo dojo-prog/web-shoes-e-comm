@@ -3,6 +3,7 @@ import {
   capitalize,
   generateSlug,
   Product,
+  ProductFilters,
   ProductImage,
   ProductInputs,
   ProductVariant,
@@ -43,6 +44,10 @@ export const getProductById = async (productId: string): Promise<Product> => {
 };
 
 // Admin endpoints
+export const countProducts = async (filters: ProductFilters) => {
+  return await productModel.count(filters);
+};
+
 export const createProduct = async (
   inputs: ProductInputs,
   thumbnail?: Express.Multer.File,

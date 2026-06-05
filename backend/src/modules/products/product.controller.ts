@@ -58,6 +58,16 @@ export const getSearchedProducts: Controller = async (req, res, next) => {
 };
 
 // Admin endpoints
+export const countProducts: Controller = async (req, res, next) => {
+  try {
+    const count = await productService.countProducts(req.body);
+
+    res.status(200).json({ success: true, count });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const createProduct: Controller = async (req, res, next) => {
   try {
     const thumbnail = req.file;
@@ -189,13 +199,11 @@ export const removeProductVariant: Controller = async (req, res, next) => {
 
     const deletedVariant = await productService.removeProductVariant(variantId);
 
-    res
-      .status(200)
-      .json({
-        success: true,
-        message: "Product variant removed",
-        deletedVariant,
-      });
+    res.status(200).json({
+      success: true,
+      message: "Product variant removed",
+      deletedVariant,
+    });
   } catch (error) {
     next(error);
   }

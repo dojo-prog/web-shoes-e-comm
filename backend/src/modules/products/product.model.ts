@@ -2,6 +2,7 @@ import {
   AddProductImagePayload,
   AddProductVariantInputs,
   Product,
+  ProductFilters,
   ProductImage,
   ProductInputs,
   ProductVariant,
@@ -9,8 +10,36 @@ import {
   UpdateQuantityInputs,
 } from "@web-shoes-e-comm/shared";
 import db from "../../database/db";
-import { Query } from "pg";
 import AppError from "../../utils/AppError";
+
+export const count = async (filters: ProductFilters): Promise<number> => {
+  const conditions: string[] = [];
+  const values: (string | number | boolean)[] = [];
+
+  const entries = Object.entries(filters) as [
+    string,
+    string | number | boolean,
+  ][];
+
+  entries.forEach(([key, value], index) => {
+    conditions.push(`${key} = $${index + 1}`);
+    values.push(value);
+  });
+
+  const whereClause =
+    conditions.length > 0 ? `WHERE% ${conditions.join(" AND ")}` : "";
+
+  const result = await db.query(
+    `
+    SELECT COUNT(*) 
+    FROM products
+    ${whereClause}
+    `,
+    values,
+  );
+
+  return Number(result.rows[0].count);
+};
 
 export const findAll = async (): Promise<Product[]> => {
   const result = await db.query(
