@@ -2,15 +2,35 @@ import { Loader2Icon, LockIcon, User2Icon } from "lucide-react";
 import AuthInput from "../../../shared/common/AuthInput";
 import Header from "./components/Header";
 import { useForm } from "../../../hooks/useForm";
+import { LoginSchema, type LoginInputs } from "@web-shoes-e-comm/shared";
+import { toast } from "react-toastify";
+import useAuthStore from "../../../features/auth/store/auth.store";
 
 const AdminSignIn = () => {
-  const loading = false;
+  const { login, loading } = useAuthStore();
 
   const { formData, handleChange } = useForm({
     email: "",
     password: "",
   });
   const { email, password } = formData;
+
+  const handleSubmit = (e: any) => {
+    e.preventDefault();
+
+    const result = LoginSchema.safeParse(formData);
+
+    if (!result.success) {
+      const fieldErrors = result.error.flatten().fieldErrors;
+      const firstError = Object.values(fieldErrors)[0][0];
+
+      toast.error(firstError || "Validation Error");
+      return;
+    }
+
+    login(result.data as LoginInputs);
+    console.log("login called");
+  };
 
   return (
     <div className="h-screen w-screen">
@@ -32,7 +52,7 @@ const AdminSignIn = () => {
             </div>
 
             {/* Form */}
-            <form className="w-full space-y-4">
+            <form onSubmit={handleSubmit} className="w-full space-y-4">
               <AuthInput
                 type="email"
                 label="Email Address"
