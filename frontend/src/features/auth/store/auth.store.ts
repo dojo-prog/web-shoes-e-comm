@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type { AuthState } from "../types/auth.type";
 import * as authService from "../services/auth.service";
 import { toast } from "react-toastify";
+import getErrorMessage from "../../../utils/error-handler";
 
 const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
@@ -21,9 +22,7 @@ const useAuthStore = create<AuthState>((set, get) => ({
       set({ user });
       toast.success("Login successful");
     } catch (error: any) {
-      const message =
-        error.response.data.message ||
-        "Something went wrong while logging you in. Please try again.";
+      const message = getErrorMessage(error);
 
       toast.error(message);
       console.error("login error", error);
