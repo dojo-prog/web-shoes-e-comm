@@ -23,6 +23,7 @@ const useBrandStore = create<BrandState>((set, get) => ({
   },
 
   addBrand: async (inputs) => {
+    set({ loading: true });
     try {
       const newBrand = await brandService.addBrand(inputs);
 
@@ -35,10 +36,13 @@ const useBrandStore = create<BrandState>((set, get) => ({
 
       toast.error(message);
       console.error("addBrand error:", { error, message });
+    } finally {
+      set({ loading: false });
     }
   },
 
   updateBrand: async (brandId, inputs) => {
+    set({ loading: true });
     try {
       const updatedBrand = await brandService.updateBrand(brandId, inputs);
 
@@ -51,6 +55,8 @@ const useBrandStore = create<BrandState>((set, get) => ({
 
       toast.error(message);
       console.error("updateBrand error:", { error, message });
+    } finally {
+      set({ loading: false });
     }
   },
 
