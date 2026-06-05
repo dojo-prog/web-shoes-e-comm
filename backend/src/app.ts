@@ -12,6 +12,7 @@ import orderRouter from "./modules/orders/order.route";
 import productRouter from "./modules/products/product.route";
 import reviewRouter from "./modules/reviews/review.route";
 import wishlistRouter from "./modules/wishlists/wishlist.route";
+import analyticRouter from "./modules/analytics/analytic.route";
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use("/api/v1/wishlists", wishlistRouter);
 app.use("/api/v1/addresses", addressRouter);
 app.use("/api/v1/orders", orderRouter);
 app.use("/api/v1/reviews", reviewRouter);
+app.use("/api/v1/analytics", analyticRouter);
 
 // Error Middleware
 app.use(errorMiddleware);
