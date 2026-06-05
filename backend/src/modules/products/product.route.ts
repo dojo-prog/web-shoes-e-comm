@@ -41,7 +41,7 @@ router.post(
   multerUpload.single("thumbnail"),
   createProduct,
 );
-router.get(
+router.post(
   "/admin/count",
   protectRoute,
   adminRoute,
