@@ -2,6 +2,7 @@ import express from "express";
 import { adminRoute, protectRoute } from "../../middlewares/auth.middleware";
 import {
   advanceOrderStatus,
+  countOrders,
   createCheckoutSession,
   getAllOrders,
   getAllUserOrders,
@@ -12,6 +13,7 @@ import {
 import validate from "../../middlewares/validation.middleware";
 import {
   CreateCheckoutInputSchema,
+  OrderFiltersSchema,
   UpdatePaymentStatusInputSchema,
 } from "@web-shoes-e-comm/shared/dist/schemas/order.validator";
 
@@ -29,6 +31,12 @@ router.post("/webhook/stripe", stripeWebhook);
 
 // Admin routes
 router.get("/admin", adminRoute, getAllOrders);
+router.post(
+  "/admin/count",
+  adminRoute,
+  validate(OrderFiltersSchema),
+  countOrders,
+);
 router.patch("/admin/:orderId/status", adminRoute, advanceOrderStatus);
 router.patch(
   "/admin/:orderId/payment-status",

@@ -83,6 +83,16 @@ export const stripeWebhook: Controller = async (req, res, next) => {
 };
 
 // Admin endpoints
+export const countOrders: Controller = async (req, res, next) => {
+  try {
+    const count = await orderService.countOrders(req.body);
+
+    res.status(200).json({ success: true, count });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const getAllOrders: Controller = async (req, res, next) => {
   try {
     const orders = await orderService.getAllOrders();

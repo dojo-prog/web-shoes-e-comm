@@ -3,12 +3,39 @@ import {
   CreateOrderInputs,
   CreateOrderItemInputs,
   FullOrder,
+  OrderFilters,
   OrderItem,
   OrderStatus,
   UpdatePaymentStatusInputs,
 } from "@web-shoes-e-comm/shared";
 import db from "../../database/db";
 import AppError from "../../utils/AppError";
+
+export const count = async (filters: OrderFilters): Promise<number> => {
+  const conditions: string[] = [];
+  const values: string[] = [];
+
+  const entries = Object.entries(filters) as [keyof OrderFilters, string][];
+
+  entries.forEach(([key, value]) => {
+    conditions.push(`${key} = $${value + 1}`);
+    values.push(value);
+  });
+
+  const whereClause =
+    conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
+  const result = await db.query(
+    `
+    SELECT COUNT(*)
+    FROM orders 
+    ${whereClause}
+    `,
+    values,
+  );
+
+  return Number(result.rows[0].count);
+};
 
 export const findAllById = async (userId: string): Promise<FullOrder[]> => {
   const result = await db.query(

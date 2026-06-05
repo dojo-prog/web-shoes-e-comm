@@ -1,6 +1,7 @@
 import {
   CreateCheckoutInputs,
   FullOrder,
+  OrderFilters,
   PaymentStatus,
   UpdatePaymentStatusInputs,
 } from "@web-shoes-e-comm/shared";
@@ -13,6 +14,10 @@ import db from "../../database/db";
 import * as addressModel from "../addresses/address.model";
 import * as cartModel from "../carts/cart.model";
 import * as productModel from "../products/product.model";
+
+export const countOrders = async (filters: OrderFilters): Promise<number> => {
+  return await orderModel.count(filters);
+};
 
 export const getAllUserOrders = async (
   userId: string,
