@@ -8,7 +8,7 @@ export const fetchAllBrands = async (): Promise<Brand[]> => {
 };
 
 export const addBrand = async (inputs: BrandInput): Promise<Brand> => {
-  const res = await axios.post("/admin", inputs);
+  const res = await axios.post("/brands/admin", inputs);
 
   return res.data.newBrand;
 };
@@ -17,13 +17,13 @@ export const updateBrand = async (
   brandId: string,
   inputs: BrandInput,
 ): Promise<Brand> => {
-  const res = await axios.put(`/admin/${brandId}`, inputs);
+  const res = await axios.put(`/brands/admin/${brandId}`, inputs);
 
   return res.data.updatedBrand;
 };
 
 export const removeBrand = async (brandId: string): Promise<Brand> => {
-  const res = await axios.delete(`/admin/${brandId}`);
+  const res = await axios.delete(`/brands/admin/${brandId}`);
 
   return res.data.deletedBrand;
 };
