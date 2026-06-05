@@ -27,7 +27,7 @@ export const count = async (filters: ProductFilters): Promise<number> => {
   });
 
   const whereClause =
-    conditions.length > 0 ? `WHERE% ${conditions.join(" AND ")}` : "";
+    conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
 
   const result = await db.query(
     `
