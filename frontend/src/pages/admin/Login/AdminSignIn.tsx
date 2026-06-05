@@ -1,9 +1,16 @@
 import { Loader2Icon, LockIcon, User2Icon } from "lucide-react";
 import AuthInput from "../../../shared/common/AuthInput";
 import Header from "./components/Header";
+import { useForm } from "../../../hooks/useForm";
 
 const AdminSignIn = () => {
   const loading = false;
+
+  const { formData, handleChange } = useForm({
+    email: "",
+    password: "",
+  });
+  const { email, password } = formData;
 
   return (
     <div className="h-screen w-screen">
@@ -33,6 +40,8 @@ const AdminSignIn = () => {
                 Icon={User2Icon}
                 id="email"
                 name="email"
+                value={email}
+                onChange={handleChange}
               />
               <AuthInput
                 type="password"
@@ -42,6 +51,8 @@ const AdminSignIn = () => {
                 id="password"
                 name="password"
                 isPasswordField={true}
+                value={password}
+                onChange={handleChange}
               />
 
               <button
