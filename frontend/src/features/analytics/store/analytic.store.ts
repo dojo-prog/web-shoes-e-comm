@@ -1,9 +1,9 @@
 import { create } from "zustand";
-import type { DashboardState } from "../types/dashboard.types";
+import type { AnalyticState } from "../types/analytic.types";
 import getErrorMessage from "../../../utils/error-handler";
-import * as dashboardService from "../service/dashboard.service";
+import * as analyticService from "../service/analytic.service";
 
-const useDashboardStore = create<DashboardState>((set, get) => ({
+const useAnalyticStore = create<AnalyticState>((set, get) => ({
   summaryData: {
     total_sales: 0,
     active_products: 0,
@@ -14,7 +14,7 @@ const useDashboardStore = create<DashboardState>((set, get) => ({
   fetchDashboardSummary: async () => {
     try {
       const dashboardSummaryData =
-        await dashboardService.fetchDashboardSummary();
+        await analyticService.fetchDashboardSummary();
 
       set({
         summaryData: dashboardSummaryData,
@@ -27,4 +27,4 @@ const useDashboardStore = create<DashboardState>((set, get) => ({
   },
 }));
 
-export default useDashboardStore;
+export default useAnalyticStore;

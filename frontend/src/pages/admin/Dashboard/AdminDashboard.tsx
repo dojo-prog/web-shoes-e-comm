@@ -7,11 +7,11 @@ import {
 import DashboardHeader from "./sections/DashboardHeader";
 import DashboardSummaryCard from "./components/DashboardSummaryCard";
 import RecentOrdersTable from "./components/RecentOrdersTable";
-import useDashboardStore from "../../../features/dashboard/store/dashboard.store";
 import { useEffect } from "react";
+import useAnalyticStore from "../../../features/analytics/store/analytic.store";
 
 const AdminDashboard = () => {
-  const { fetchDashboardSummary, summaryData } = useDashboardStore();
+  const { fetchDashboardSummary, summaryData } = useAnalyticStore();
   const { total_sales, active_products, total_orders, active_users } =
     summaryData;
 

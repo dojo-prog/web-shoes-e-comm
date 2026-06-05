@@ -4,5 +4,5 @@ import axios from "../../../lib/axios";
 export const fetchDashboardSummary = async (): Promise<DashboardSummary> => {
   const res = await axios.get("/analytics/dashboard/summary");
 
-  return res.data;
+  return res.data.dashboardSummaryData;
 };

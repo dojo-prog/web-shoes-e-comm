@@ -1,6 +1,6 @@
 import type { DashboardSummary } from "@web-shoes-e-comm/shared/dist";
 
-export interface DashboardState {
+export interface AnalyticState {
   summaryData: DashboardSummary;
 
   fetchDashboardSummary: () => Promise<void>;
