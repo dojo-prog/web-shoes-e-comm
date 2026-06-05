@@ -1,7 +1,7 @@
 import { LogOutIcon } from "lucide-react";
-import { sidebarTabs } from "../../../constants/admin.contants";
 import AdminSidebarTab from "./AdminSidebarTab";
 import useAuthStore from "../../../features/auth/store/auth.store";
+import { adminRoutes } from "../../../app/routers/admin.routes";
 
 const Sidebar = () => {
   const { logout } = useAuthStore();
@@ -15,7 +15,7 @@ const Sidebar = () => {
 
       {/* Tabs */}
       <div className="flex-1 flex flex-col space-y-1">
-        {sidebarTabs.map((t) => (
+        {adminRoutes.map((t) => (
           <AdminSidebarTab key={t.title} item={t} />
         ))}
       </div>
