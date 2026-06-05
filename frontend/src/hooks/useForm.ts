@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from "react";
 
-const useForm = (initialValue: Record<string, string | number>) => {
+const useForm = (initialValue: Record<string, any>) => {
   const [formData, setFormData] = useState(initialValue);
 
   const handleChange = (
@@ -11,11 +11,20 @@ const useForm = (initialValue: Record<string, string | number>) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, files } = e.target;
+
+    const file = files?.[0];
+    if (file) {
+      setFormData((prev) => ({ ...prev, [name]: file }));
+    }
+  };
+
   const clearForm = () => {
     setFormData(initialValue);
   };
 
-  return { formData, setFormData, handleChange, clearForm };
+  return { formData, setFormData, handleChange, handleFileChange, clearForm };
 };
 
 export { useForm };
