@@ -108,7 +108,7 @@ export const UpdateStockQuantitySchema = z.object({
 });
 
 export const ProductFiltersSchema = z.object({
-  featured: z.boolean().optional,
+  featured: z.boolean().optional(),
   status: ProductStatusSchema.optional(),
   gender: GenderSchema.optional(),
   brand_id: z.string().uuid().optional(),
