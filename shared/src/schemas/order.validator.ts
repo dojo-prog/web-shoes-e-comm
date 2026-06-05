@@ -78,3 +78,8 @@ export const CreateOrderItemInputSchema = z.object({
   quantity: z.coerce.number().int(),
   subtotal: z.coerce.number(),
 });
+
+export const OrderFiltersSchema = z.object({
+  status: OrderStatusSchema.optional(),
+  payment_status: PaymentStatusSchema.optional(),
+});

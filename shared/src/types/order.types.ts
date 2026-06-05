@@ -4,6 +4,7 @@ import {
   CreateOrderInputSchema,
   CreateOrderItemInputSchema,
   FullOrderSchema,
+  OrderFiltersSchema,
   OrderItemSchema,
   OrderStatusSchema,
   PaymentStatusSchema,
@@ -25,3 +26,5 @@ export type UpdatePaymentStatusInputs = z.infer<
 
 export type CreateOrderInputs = z.infer<typeof CreateOrderInputSchema>;
 export type CreateOrderItemInputs = z.infer<typeof CreateOrderItemInputSchema>;
+
+export type OrderFilters = z.infer<typeof OrderFiltersSchema>;
