@@ -1,8 +1,7 @@
 import { NavLink } from "react-router-dom";
-import type { AdminTab } from "../../../types/admin.types";
 
 interface SidebarTabProps {
-  item: AdminTab;
+  item: any;
 }
 
 const AdminSidebarTab = ({ item }: SidebarTabProps) => {
