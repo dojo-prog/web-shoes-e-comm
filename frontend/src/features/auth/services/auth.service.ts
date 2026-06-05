@@ -1,7 +1,11 @@
 import type { LoginInputs, User } from "@web-shoes-e-comm/shared";
 import axios from "../../../lib/axios";
 
-export const checkAuth = async () => {};
+export const checkAuth = async (): Promise<User> => {
+  const res = await axios.get("/auth/me");
+
+  return res.data.user;
+};
 
 export const register = async () => {};
 

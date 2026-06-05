@@ -7,10 +7,22 @@ import getErrorMessage from "../../../utils/error-handler";
 const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
 
-  checkingAuth: false,
+  checkingAuth: true,
   loading: false,
 
-  checkAuth: async () => {},
+  checkAuth: async () => {
+    try {
+      const user = await authService.checkAuth();
+
+      set({ user });
+    } catch (error) {
+      const message = getErrorMessage(error);
+
+      console.log("checkAuth error", { error, message });
+    } finally {
+      set({ checkingAuth: false });
+    }
+  },
 
   register: async () => {},
 
