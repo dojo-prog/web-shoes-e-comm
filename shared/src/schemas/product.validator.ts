@@ -106,3 +106,11 @@ export const UpdateStockQuantitySchema = z.object({
     .min(0, { message: "Stock quantity cannot be negative" })
     .max(999999, { message: "Stock level too high" }),
 });
+
+export const ProductFiltersSchema = z.object({
+  featured: z.boolean().optional,
+  status: ProductStatusSchema.optional(),
+  gender: GenderSchema.optional(),
+  brand_id: z.string().uuid().optional(),
+  category_id: z.string().uuid().optional(),
+});

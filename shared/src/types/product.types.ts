@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   AddProductVariantSchema,
+  ProductFiltersSchema,
   ProductImageSchema,
   ProductInputSchema,
   ProductSchema,
@@ -30,3 +31,5 @@ export interface UpdateProductImagePayload {
   image_path: string;
   is_primary?: boolean;
 }
+
+export type ProductFilters = z.infer<typeof ProductFiltersSchema>;
