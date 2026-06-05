@@ -1,8 +1,20 @@
 import { PenIcon, TrashIcon } from "lucide-react";
+import useProductStore from "../../../../features/products/store/product.store";
+import useModalStore from "../../../../features/ui/store/modal.store";
+import { ProductsTableLoader } from "./ProductsTableLoader";
+import { EmptyProductsState } from "./EmptyProductsState";
 
 const headers = ["product", "brand", "category", "price", "status", "actions"];
 
 const ProductsTable = () => {
+  const { products, fetchingProducts } = useProductStore();
+  const { openProductModal } = useModalStore();
+
+  if (fetchingProducts) return <ProductsTableLoader rowsCount={5} />;
+
+  if (!products || products.length === 0)
+    return <EmptyProductsState onAddProductClick={openProductModal} />;
+
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
       <div className="overflow-x-auto">
