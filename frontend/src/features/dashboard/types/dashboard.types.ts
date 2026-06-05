@@ -1,8 +1,5 @@
 export interface DashboardState {
-  totalSales: number;
-  activeProducts: number;
-  totalOrders: number;
-  activeUsers: number;
+  summaryData: DashboardSummary;
 
   fetchDashboardSummary: () => Promise<void>;
 }
