@@ -1,6 +1,7 @@
 import ENV from "../../configs/env";
 import { cookieOptions } from "../../constants/auth.constants";
 import { Controller } from "../../types/handlers";
+import AppError from "../../utils/AppError";
 import { setAuthTokens } from "../../utils/setAuthTokens";
 import * as authService from "./auth.service";
 
@@ -48,6 +49,24 @@ export const logout: Controller = async (req, res, next) => {
     res.clearCookie("refreshToken", cookieOptions);
 
     res.status(200).json({ success: true, message: "Logout successful" });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const refreshAccessToken: Controller = async (req, res, next) => {
+  try {
+    const refreshToken = req.cookies.refreshToken;
+
+    if (!refreshToken) {
+      throw new AppError("No refresh token provided", 401);
+    }
+
+    const accessToken = await authService.refreshAccessToken(refreshToken);
+
+    setAuthTokens(res, accessToken);
+
+    res.status(200).json({ success: true });
   } catch (error) {
     next(error);
   }

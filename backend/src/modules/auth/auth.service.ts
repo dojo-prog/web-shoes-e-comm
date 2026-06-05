@@ -11,6 +11,9 @@ import {
   generateAccessToken,
   generateRefreshToken,
 } from "../../utils/generateAuthTokens";
+import jwt from "jsonwebtoken";
+import ENV from "../../configs/env";
+import { RefreshTokenPayload } from "../../types/auth.types";
 
 export const register = async (
   inputs: RegisterInputs,
@@ -65,4 +68,31 @@ export const login = async (inputs: LoginInputs) => {
   const refreshToken = generateRefreshToken(user.id);
 
   return { user, accessToken, refreshToken };
+};
+
+export const refreshAccessToken = async (
+  refreshToken: string,
+): Promise<string> => {
+  if (!ENV.REFRESH_TOKEN_SECRET) {
+    throw new AppError("Missing refresh token secret env", 500);
+  }
+
+  const decoded = jwt.verify(
+    refreshToken,
+    ENV.REFRESH_TOKEN_SECRET,
+  ) as RefreshTokenPayload;
+
+  if (!decoded || !decoded.id) {
+    throw new AppError("Invalid token", 401);
+  }
+
+  const user = await authModel.findById(decoded.id);
+
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
+
+  const accessToken = generateAccessToken(user.id, user.role);
+
+  return accessToken;
 };
