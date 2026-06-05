@@ -33,7 +33,7 @@ const CustomButton = ({
           {title}
         </div>
       ) : (
-        <Loader2Icon className="h-full animate-spin" />
+        <Loader2Icon className={`h-full animate-spin ${titleStyles}`} />
       )}
     </button>
   );
