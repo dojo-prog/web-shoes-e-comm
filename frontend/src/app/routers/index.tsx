@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { adminRoutes } from "./admin.routes";
 import { AdminLayout } from "../../layouts/AdminLayout/AdminLayout";
+import AdminSignIn from "../../pages/admin/Login/AdminSignIn";
 
 const AppRouter = () => {
   return (
@@ -17,6 +18,8 @@ const AppRouter = () => {
             />
           ))}
         </Route>
+
+        <Route path="/admin/auth/signin" element={<AdminSignIn />} />
       </Routes>
     </BrowserRouter>
   );
