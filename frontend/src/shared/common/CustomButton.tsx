@@ -7,7 +7,7 @@ interface CustomButtonProps {
   buttonStyles?: string;
   titleStyles?: string;
   iconStyles?: string;
-  onClick?: () => void;
+  onClick?: (e?: any) => void;
   Icon?: LucideIcon;
 }
 
