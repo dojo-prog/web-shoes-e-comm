@@ -4,7 +4,15 @@ import { Controller } from "../../types/handlers";
 import { setAuthTokens } from "../../utils/setAuthTokens";
 import * as authService from "./auth.service";
 
-export const getCurrentUser: Controller = async (req, res, next) => {};
+export const getCurrentUser: Controller = async (req, res, next) => {
+  try {
+    const user = req.user;
+
+    res.status(200).json({ success: true, user });
+  } catch (error) {
+    next(error);
+  }
+};
 
 export const register: Controller = async (req, res, next) => {
   try {
