@@ -7,15 +7,24 @@ import {
 import DashboardHeader from "./sections/DashboardHeader";
 import DashboardSummaryCard from "./components/DashboardSummaryCard";
 import RecentOrdersTable from "./components/RecentOrdersTable";
-
-const summaryCards = [
-  { title: "Total Sales", value: "₱123,430.00", Icon: BanknoteIcon },
-  { title: "Active Products", value: "123", Icon: SportShoeIcon },
-  { title: "Total Orders", value: "1240", Icon: Package2Icon },
-  { title: "Active Users", value: "452", Icon: UserIcon },
-];
+import useDashboardStore from "../../../features/dashboard/store/dashboard.store";
+import { useEffect } from "react";
 
 const AdminDashboard = () => {
+  const { fetchDashboardSummary, summaryData } = useDashboardStore();
+  const { totalSales, activeProducts, totalOrders, activeUsers } = summaryData;
+
+  useEffect(() => {
+    fetchDashboardSummary();
+  }, []);
+
+  const summaryCards = [
+    { title: "Total Sales", value: `₱${totalSales}`, Icon: BanknoteIcon },
+    { title: "Active Products", value: activeProducts, Icon: SportShoeIcon },
+    { title: "Total Orders", value: totalOrders, Icon: Package2Icon },
+    { title: "Active Users", value: activeUsers, Icon: UserIcon },
+  ];
+
   return (
     <div className="w-full space-y-6">
       <DashboardHeader />
