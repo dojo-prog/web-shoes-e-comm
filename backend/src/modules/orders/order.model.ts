@@ -42,7 +42,7 @@ export const findAllById = async (userId: string): Promise<FullOrder[]> => {
     `
     SELECT 
       o.id,
-      o.subtotal_amount 
+      o.subtotal_amount, 
       o.tax_amount,
       o.total_amount,
       o.status,
@@ -66,7 +66,7 @@ export const findAllById = async (userId: string): Promise<FullOrder[]> => {
           'subtotal', oi.subtotal
         )
       ) FILTER (WHERE oi.id IS NOT NULL),
-      []
+      '[]'
     ) AS items
 
     FROM orders o
@@ -92,7 +92,7 @@ export const findById = async (
     `
     SELECT 
       o.id,
-      o.subtotal_amount 
+      o.subtotal_amount, 
       o.tax_amount,
       o.total_amount,
       o.status,
@@ -116,7 +116,7 @@ export const findById = async (
           'subtotal', oi.subtotal
         )
       ) FILTER (WHERE oi.id IS NOT NULL),
-      []
+      '[]'
     ) AS items
 
     FROM orders o
@@ -170,7 +170,7 @@ export const findByStripeSessionId = async (
           'subtotal', oi.subtotal
         )
       ) FILTER (WHERE oi.id IS NOT NULL),
-      []
+      '[]'
     ) AS items
 
     FROM orders o
@@ -282,7 +282,7 @@ export const findAll = async (): Promise<FullOrder[]> => {
     `
     SELECT 
       o.id,
-      o.subtotal_amount 
+      o.subtotal_amount,
       o.tax_amount,
       o.total_amount,
       o.status,
@@ -306,7 +306,7 @@ export const findAll = async (): Promise<FullOrder[]> => {
           'subtotal', oi.subtotal
         )
       ) FILTER (WHERE oi.id IS NOT NULL),
-      []
+      '[]'
     ) AS items
 
     FROM orders o
