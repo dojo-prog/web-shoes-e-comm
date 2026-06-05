@@ -1,4 +1,8 @@
-import type { User } from "@web-shoes-e-comm/shared";
+import type {
+  LoginInputs,
+  RegisterInputs,
+  User,
+} from "@web-shoes-e-comm/shared";
 
 export interface AuthState {
   user: User | null;
@@ -7,8 +11,8 @@ export interface AuthState {
   loading: boolean;
 
   checkAuth: () => Promise<void>;
-  register: () => Promise<void>;
-  login: () => Promise<void>;
+  register: (inputs: RegisterInputs) => Promise<void>;
+  login: (inputs: LoginInputs) => Promise<void>;
   logout: () => Promise<void>;
   refreshAccess: () => Promise<void>;
 }
