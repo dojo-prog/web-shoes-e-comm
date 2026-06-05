@@ -1,9 +1,44 @@
+import {
+  BoxesIcon,
+  ChartBarStacked,
+  DicesIcon,
+  LayoutDashboardIcon,
+  SportShoeIcon,
+} from "lucide-react";
 import AdminDashboard from "../../pages/admin/Dashboard/AdminDashboard";
 import AdminOrders from "../../pages/admin/Orders/AdminOrders";
 import AdminProducts from "../../pages/admin/Products/AdminProducts";
 
 export const adminRoutes = [
-  { index: true, element: <AdminDashboard /> },
-  { path: "/admin/products", element: <AdminProducts /> },
-  { path: "/admin/orders", element: <AdminOrders /> },
+  {
+    index: true,
+    path: "/admin",
+    element: <AdminDashboard />,
+    title: "Dashboard",
+    Icon: LayoutDashboardIcon,
+  },
+  {
+    path: "/admin/brands",
+    element: <AdminProducts />,
+    title: "Brands",
+    Icon: DicesIcon,
+  },
+  {
+    path: "/admin/categories",
+    element: <AdminProducts />,
+    title: "Categories",
+    Icon: ChartBarStacked,
+  },
+  {
+    path: "/admin/products",
+    element: <AdminProducts />,
+    title: "Products",
+    Icon: SportShoeIcon,
+  },
+  {
+    path: "/admin/orders",
+    element: <AdminOrders />,
+    title: "Orders",
+    Icon: BoxesIcon,
+  },
 ];
