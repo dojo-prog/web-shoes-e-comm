@@ -6,10 +6,12 @@ import CustomButton from "../../../../shared/common/CustomButton";
 import ImageUploadZone from "../../../../shared/common/ImageUploadZone";
 import { useEffect, useState, type ChangeEvent } from "react";
 import useModalStore from "../../../../features/ui/store/modal.store";
+import useProductStore from "../../../../features/products/store/product.store";
+import { ProductInputSchema } from "@web-shoes-e-comm/shared";
+import { toast } from "react-toastify";
 
 const ProductModal = () => {
-  // TODO replace real loading
-  const loading = false;
+  const { createProduct, loading } = useProductStore();
   const { closeProductModal } = useModalStore();
 
   const { formData, setFormData, handleChange, handleFileChange } = useForm({
@@ -40,6 +42,23 @@ const ProductModal = () => {
     setFormData((prev) => ({ ...prev, thumbnail: undefined }));
   };
 
+  const handleSubmit = (e: any) => {
+    e.preventDefault();
+
+    const result = ProductInputSchema.safeParse(formData);
+
+    if (!result.success) {
+      const fieldErrors = result.error.flatten().fieldErrors;
+      const firstError = Object.values(fieldErrors)[0][0];
+
+      toast.error(firstError);
+      console.error(fieldErrors);
+      return;
+    }
+
+    createProduct(result.data);
+  };
+
   useEffect(() => {
     return () => {
       if (thumbnailPreview) URL.revokeObjectURL(thumbnailPreview);
@@ -57,7 +76,10 @@ const ProductModal = () => {
             </div>
             <h2 className="text-headline-md">Add New Product</h2>
           </div>
-          <button className="h-5 w-5" onClick={closeProductModal}>
+          <button
+            className="h-5 w-5 cursor-pointer"
+            onClick={closeProductModal}
+          >
             <XIcon className="h-full w-full text-gray-500 hover:text-black" />
           </button>
         </header>
@@ -135,10 +157,11 @@ const ProductModal = () => {
             onClick={closeProductModal}
           />
           <CustomButton
-            type="submit"
+            type="button"
             title="Create Product"
             titleStyles="text-white"
             loading={loading}
+            onClick={handleSubmit}
           />
         </div>
       </div>
