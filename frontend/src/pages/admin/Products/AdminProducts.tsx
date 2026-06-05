@@ -4,9 +4,16 @@ import FilterSelection from "./components/FilterSelection";
 import ProductsTable from "./components/ProductsTable";
 import useModalStore from "../../../features/ui/store/modal.store";
 import ProductModal from "./components/ProductModal";
+import useProductStore from "../../../features/products/store/product.store";
+import { useEffect } from "react";
 
 const AdminProducts = () => {
   const { productModalOpen } = useModalStore();
+  const { fetchAllProducts } = useProductStore();
+
+  useEffect(() => {
+    fetchAllProducts();
+  }, []);
 
   return (
     <div className="h-full w-full">
