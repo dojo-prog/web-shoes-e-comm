@@ -1,5 +1,7 @@
 import type { Brand, Product } from "@web-shoes-e-comm/shared/dist";
 
+type ModalType = "create" | "update";
+
 export interface ModalState {
   productModalOpen: boolean;
   selectedProduct: Product | null;
@@ -7,7 +9,8 @@ export interface ModalState {
   closeProductModal: () => void;
 
   brandModalOpen: boolean;
+  brandModalType: ModalType | null;
   selectedBrand: Brand | null;
-  openBrandModal: (brand?: Brand) => void;
+  openBrandModal: (type: ModalType, brand?: Brand) => void;
   closeBrandModal: () => void;
 }
