@@ -4,7 +4,13 @@ import { NextFunction, Request, Response } from "express";
 
 const validate = (schema: ZodTypeAny) => {
   return (req: Request, res: Response, next: NextFunction) => {
-    const result = schema.safeParse(req.body);
+    const combinedData = {
+      ...req.body,
+      ...req.file,
+      ...req.files,
+    };
+
+    const result = schema.safeParse(combinedData);
 
     if (!result.success) {
       return next(
