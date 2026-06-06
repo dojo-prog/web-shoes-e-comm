@@ -10,6 +10,7 @@ const useBrandStore = create<BrandState>((set, get) => ({
 
   fetchingBrands: false,
   loading: false,
+  removing: [],
 
   fetchAllBrands: async () => {
     set({ fetchingBrands: true });
@@ -83,6 +84,10 @@ const useBrandStore = create<BrandState>((set, get) => ({
   },
 
   removeBrand: async (brandId: string) => {
+    set((state) => ({
+      removing: [...state.removing, brandId],
+    }));
+
     try {
       await brandService.removeBrand(brandId);
 
@@ -95,6 +100,10 @@ const useBrandStore = create<BrandState>((set, get) => ({
 
       toast.error(message);
       console.error("updateBrand error:", { error, message });
+    } finally {
+      set((state) => ({
+        removing: state.removing.filter((id) => id === brandId),
+      }));
     }
   },
 }));

@@ -6,6 +6,7 @@ export interface BrandState {
 
   fetchingBrands: boolean;
   loading: boolean;
+  removing: string[];
 
   fetchAllBrands: () => Promise<void>;
   addBrand: (inputs: BrandInput) => Promise<void>;
