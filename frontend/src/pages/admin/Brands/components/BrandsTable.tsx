@@ -16,13 +16,12 @@ interface BrandRow {
 
 const BrandsTable = () => {
   const { brands, fetchingBrands } = useBrandStore();
-  // TODO switch to brands
-  const { openProductModal } = useModalStore();
+  const { openBrandModal } = useModalStore();
 
   if (fetchingBrands) return <BrandsTableLoader rowsCount={5} />;
 
   if (!brands || brands.length === 0)
-    return <EmptyBrandsState onAddBrandClick={openProductModal} />;
+    return <EmptyBrandsState onAddBrandClick={openBrandModal} />;
 
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
