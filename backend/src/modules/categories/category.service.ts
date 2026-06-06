@@ -52,7 +52,7 @@ export const updateCategory = async (
     throw new AppError("Category not found", 404);
   }
 
-  let changes: Partial<CategoryInput> = {};
+  let changes: Partial<Category> = {};
 
   const compareKeys = Object.keys(inputs) as (keyof CategoryInput)[];
 
