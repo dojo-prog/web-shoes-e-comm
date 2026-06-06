@@ -6,7 +6,7 @@ import ImageUploadZone from "../../../../shared/common/ImageUploadZone";
 import { useEffect, useState, type ChangeEvent } from "react";
 import useModalStore from "../../../../features/ui/store/modal.store";
 import useBrandStore from "../../../../features/brands/store/brand.store";
-import { BrandInputSchema, type BrandInput } from "@web-shoes-e-comm/shared"; // Assumed package import path
+import { BrandInputSchema } from "@web-shoes-e-comm/shared";
 import { toast } from "react-toastify";
 
 const BrandModal = () => {
@@ -43,27 +43,18 @@ const BrandModal = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
-    // Validate using your schema if available, otherwise manual validation fallback
-    if (BrandInputSchema) {
-      const result = BrandInputSchema.safeParse(formData);
+    const result = BrandInputSchema.safeParse(formData);
 
-      if (!result.success) {
-        const fieldErrors = result.error.flatten().fieldErrors;
-        const firstError = Object.values(fieldErrors)[0][0];
+    if (!result.success) {
+      const fieldErrors = result.error.flatten().fieldErrors;
+      const firstError = Object.values(fieldErrors)[0][0];
 
-        toast.error(firstError);
-        console.error(fieldErrors);
-        return;
-      }
-
-      addBrand(result.data);
-    } else {
-      if (!name.trim()) {
-        toast.error("Brand name is required");
-        return;
-      }
-      addBrand(formData as BrandInput);
+      toast.error(firstError);
+      console.error(fieldErrors);
+      return;
     }
+
+    addBrand(result.data);
   };
 
   useEffect(() => {
