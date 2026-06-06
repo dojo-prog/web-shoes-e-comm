@@ -1,4 +1,5 @@
-import type { Brand, BrandInput } from "@web-shoes-e-comm/shared";
+import type { Brand } from "@web-shoes-e-comm/shared";
+import type { BrandInput } from "../../../schemas/brand";
 
 export interface BrandState {
   brands: Brand[];
