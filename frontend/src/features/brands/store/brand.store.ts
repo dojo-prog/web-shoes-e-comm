@@ -55,7 +55,15 @@ const useBrandStore = create<BrandState>((set, get) => ({
   updateBrand: async (brandId, inputs) => {
     set({ loading: true });
     try {
-      const updatedBrand = await brandService.updateBrand(brandId, inputs);
+      const { name, logo } = inputs;
+
+      const formData = new FormData();
+      formData.append("name", name);
+      if (logo) {
+        formData.append("logo", logo);
+      }
+
+      const updatedBrand = await brandService.updateBrand(brandId, formData);
 
       set((state) => ({
         brands: state.brands.map((b) => (b.id === brandId ? updatedBrand : b)),

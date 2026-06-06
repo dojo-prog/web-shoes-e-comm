@@ -1,4 +1,4 @@
-import type { Brand, BrandInput } from "@web-shoes-e-comm/shared";
+import type { Brand } from "@web-shoes-e-comm/shared";
 import axios from "../../../lib/axios";
 
 export const fetchAllBrands = async (): Promise<Brand[]> => {
@@ -15,7 +15,7 @@ export const addBrand = async (inputs: FormData): Promise<Brand> => {
 
 export const updateBrand = async (
   brandId: string,
-  inputs: BrandInput,
+  inputs: FormData,
 ): Promise<Brand> => {
   const res = await axios.put(`/brands/admin/${brandId}`, inputs);
 
