@@ -3,16 +3,9 @@ import useBrandStore from "../../../../features/brands/store/brand.store";
 import useModalStore from "../../../../features/ui/store/modal.store";
 import { BrandsTableLoader } from "./BrandsTableLoader";
 import { EmptyBrandsState } from "./EmptyBrandsState";
+import type { Brand } from "@web-shoes-e-comm/shared";
 
 const headers = ["brand", "date added", "actions"];
-
-interface BrandRow {
-  id: string;
-  name: string;
-  logo_url: string | null;
-  logo_path: string | null;
-  created_at: string;
-}
 
 const BrandsTable = () => {
   const { brands, fetchingBrands } = useBrandStore();
@@ -45,7 +38,7 @@ const BrandsTable = () => {
           </thead>
 
           <tbody className="divide-y divide-gray-100 bg-white">
-            {brands.map((brand: BrandRow) => (
+            {brands.map((brand: Brand) => (
               <tr
                 key={brand.id}
                 className="group transition-colors duration-200 hover:bg-gray-50/50"
@@ -95,6 +88,7 @@ const BrandsTable = () => {
                     <button
                       type="button"
                       className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-600 transition-all hover:bg-gray-50 hover:text-gray-900 active:scale-95 shadow-sm cursor-pointer"
+                      onClick={() => openBrandModal("update", brand)}
                     >
                       <PenIcon size={14} className="stroke-[2.2]" />
                     </button>
