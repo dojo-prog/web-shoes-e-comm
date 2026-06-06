@@ -36,17 +36,18 @@ export const findByName = async (name: string): Promise<Brand> => {
   return result.rows[0];
 };
 
-export const create = async (payload: BrandInput): Promise<Brand> => {
-  const { name, logo_url, logo_path } = payload;
+export const create = async (inputs: BrandInput): Promise<Brand> => {
+  const { name, logo_url, logo_path } = inputs;
 
   const result = await db.query(
     `
     INSERT INTO brands (
       name, 
       logo_url,
-      logo_path,
+      logo_path
     )
     VALUES ($1, $2, $3)
+    RETURNING *
     `,
     [name, logo_url, logo_path],
   );
