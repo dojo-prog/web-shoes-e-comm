@@ -6,8 +6,8 @@ import ImageUploadZone from "../../../../shared/common/ImageUploadZone";
 import { useEffect, useState, type ChangeEvent } from "react";
 import useModalStore from "../../../../features/ui/store/modal.store";
 import useBrandStore from "../../../../features/brands/store/brand.store";
-import { BrandInputSchema } from "@web-shoes-e-comm/shared";
 import { toast } from "react-toastify";
+import { ExtendedBrandInputSchema } from "../../../../schemas/brand";
 
 const BrandModal = () => {
   const { addBrand, loading } = useBrandStore();
@@ -43,7 +43,7 @@ const BrandModal = () => {
   const handleSubmit = (e: any) => {
     e.preventDefault();
 
-    const result = BrandInputSchema.safeParse(formData);
+    const result = ExtendedBrandInputSchema.safeParse(formData);
 
     if (!result.success) {
       const fieldErrors = result.error.flatten().fieldErrors;
@@ -62,6 +62,10 @@ const BrandModal = () => {
       if (logoPreview) URL.revokeObjectURL(logoPreview);
     };
   }, [logoPreview]);
+
+  useEffect(() => {
+    console.log("formData updated:", formData);
+  }, [formData]);
 
   return (
     <div className="fixed inset-0 bg-black/20 backdrop-blur-[1px] flex items-center justify-center z-50">
