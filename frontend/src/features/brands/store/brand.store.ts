@@ -11,6 +11,7 @@ const useBrandStore = create<BrandState>((set, get) => ({
   loading: false,
 
   fetchAllBrands: async () => {
+    set({ fetchingBrands: true });
     try {
       const brands = await brandService.fetchAllBrands();
 
@@ -19,13 +20,23 @@ const useBrandStore = create<BrandState>((set, get) => ({
       const message = getErrorMessage(error);
 
       console.error("fetchAllBrands error:", { error, message });
+    } finally {
+      set({ fetchingBrands: false });
     }
   },
 
   addBrand: async (inputs) => {
     set({ loading: true });
     try {
-      const newBrand = await brandService.addBrand(inputs);
+      const { name, logo } = inputs;
+
+      const formData = new FormData();
+      formData.append("name", name);
+      if (logo) {
+        formData.append("logo", logo);
+      }
+
+      const newBrand = await brandService.addBrand(formData);
 
       set((state) => ({
         brands: [...state.brands, newBrand],
