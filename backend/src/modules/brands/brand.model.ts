@@ -1,6 +1,9 @@
-import { Brand } from "@web-shoes-e-comm/shared";
+import {
+  Brand,
+  CreateBrandInput,
+  UpdateBrandInput,
+} from "@web-shoes-e-comm/shared";
 import db from "../../database/db";
-import { BrandInput } from "../../schemas/brand";
 
 export const findAll = async (): Promise<Brand[]> => {
   const result = await db.query(
@@ -37,7 +40,12 @@ export const findByName = async (name: string): Promise<Brand> => {
   return result.rows[0];
 };
 
-export const create = async (inputs: BrandInput): Promise<Brand> => {
+export const create = async (
+  inputs: CreateBrandInput & {
+    logo_url: string | null;
+    logo_path: string | null;
+  },
+): Promise<Brand> => {
   const { name, logo_url, logo_path } = inputs;
 
   const result = await db.query(
@@ -58,9 +66,11 @@ export const create = async (inputs: BrandInput): Promise<Brand> => {
 
 export const update = async (
   brandId: string,
-  changes: Partial<BrandInput>,
+  changes: Partial<UpdateBrandInput>,
 ): Promise<Brand> => {
-  const changesKeys = Object.keys(changes) as (keyof Partial<BrandInput>)[];
+  const changesKeys = Object.keys(
+    changes,
+  ) as (keyof Partial<UpdateBrandInput>)[];
 
   const setClause = changesKeys.map((k, i) => `${k} = $${i + 1}`).join(", ");
   const values = changesKeys.map((k) => changes[k]);

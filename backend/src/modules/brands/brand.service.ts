@@ -1,9 +1,13 @@
-import { Brand } from "@web-shoes-e-comm/shared";
+import {
+  Brand,
+  BrandInput,
+  CreateBrandInput,
+  UpdateBrandInput,
+} from "@web-shoes-e-comm/shared";
 import * as brandModel from "./brand.model";
 import AppError from "../../utils/AppError";
 import uploadImage from "../../storage/handlers/uploadImage";
 import deleteImage from "../../storage/handlers/deleteImage";
-import { BrandInput } from "../../schemas/brand";
 
 export const getAllBrands = async (): Promise<Brand[]> => {
   const brands = await brandModel.findAll();
@@ -18,7 +22,7 @@ export const getBrandById = async (brandId: string): Promise<Brand> => {
 };
 
 export const createBrand = async (
-  inputs: BrandInput,
+  inputs: CreateBrandInput,
   logo?: Express.Multer.File,
 ): Promise<Brand> => {
   const { name } = inputs;
@@ -52,7 +56,7 @@ export const createBrand = async (
 
 export const updateBrand = async (
   brandId: string,
-  inputs: BrandInput,
+  inputs: UpdateBrandInput,
   logo?: Express.Multer.File,
 ): Promise<Brand> => {
   const brand = await brandModel.findById(brandId);
@@ -61,9 +65,9 @@ export const updateBrand = async (
     throw new AppError("Brand not found", 404);
   }
 
-  let changes: Partial<BrandInput> = {};
+  let changes: Partial<UpdateBrandInput> = {};
 
-  const compareKeys = Object.keys(inputs) as (keyof BrandInput)[];
+  const compareKeys = Object.keys(inputs) as (keyof UpdateBrandInput)[];
 
   compareKeys.forEach((k) => {
     if (brand[k] !== inputs[k]) {
@@ -82,7 +86,7 @@ export const updateBrand = async (
     }
   }
 
-  const changesKeys = Object.keys(changes) as (keyof BrandInput)[];
+  const changesKeys = Object.keys(changes) as (keyof UpdateBrandInput)[];
 
   if (changesKeys.length === 0) {
     throw new AppError("No changes has been made", 400);
