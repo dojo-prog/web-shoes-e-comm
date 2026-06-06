@@ -16,4 +16,8 @@ export const BrandInputSchema = z.object({
     .min(1, { message: "Brand name is required" })
     .max(30, { message: "Brand name cannot exceed 30 characters" })
     .transform(capitalize),
+
+  logo_url: z.string().optional().nullable(),
+
+  logo_path: z.string().optional().nullable(),
 });
