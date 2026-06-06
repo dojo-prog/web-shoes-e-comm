@@ -17,7 +17,7 @@ const AdminBrandsHeader = () => {
       <button
         type="button"
         className="h-12 px-4 bg-secondary hover:bg-secondary-container flex items-center text-on-secondary rounded-md cursor-pointer transition-colors"
-        onClick={() => openBrandModal()}
+        onClick={() => openBrandModal("create")}
       >
         <PlusIcon className="mr-3" />
         <span className="text-sm font-bold">Add New Brand</span>

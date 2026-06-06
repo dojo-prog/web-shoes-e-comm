@@ -21,7 +21,9 @@ const BrandsTable = () => {
   if (fetchingBrands) return <BrandsTableLoader rowsCount={5} />;
 
   if (!brands || brands.length === 0)
-    return <EmptyBrandsState onAddBrandClick={openBrandModal} />;
+    return (
+      <EmptyBrandsState onAddBrandClick={() => openBrandModal("create")} />
+    );
 
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
