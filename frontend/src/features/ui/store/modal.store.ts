@@ -19,7 +19,7 @@ const useModalStore = create<ModalState>((set, get) => ({
 
   // Brand
   brandModalOpen: false,
-  brandModalType: null,
+  brandModalType: "create",
   selectedBrand: null,
 
   openBrandModal: (type, brand) => {
@@ -30,7 +30,7 @@ const useModalStore = create<ModalState>((set, get) => ({
     set({ brandModalType: type, brandModalOpen: true });
   },
   closeBrandModal: () => {
-    set({ selectedBrand: null, brandModalType: null, brandModalOpen: false });
+    set({ selectedBrand: null, brandModalOpen: false });
   },
 }));
 

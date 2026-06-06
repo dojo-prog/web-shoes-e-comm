@@ -9,7 +9,7 @@ export interface ModalState {
   closeProductModal: () => void;
 
   brandModalOpen: boolean;
-  brandModalType: ModalType | null;
+  brandModalType: ModalType;
   selectedBrand: Brand | null;
   openBrandModal: (type: ModalType, brand?: Brand) => void;
   closeBrandModal: () => void;
