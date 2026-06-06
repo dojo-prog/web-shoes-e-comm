@@ -1,4 +1,4 @@
-import { PenIcon, TrashIcon, CalendarIcon } from "lucide-react";
+import { PenIcon, TrashIcon, CalendarIcon, Loader2Icon } from "lucide-react";
 import useBrandStore from "../../../../features/brands/store/brand.store";
 import useModalStore from "../../../../features/ui/store/modal.store";
 import { BrandsTableLoader } from "./BrandsTableLoader";
@@ -8,7 +8,7 @@ import type { Brand } from "@web-shoes-e-comm/shared";
 const headers = ["brand", "date added", "actions"];
 
 const BrandsTable = () => {
-  const { brands, fetchingBrands } = useBrandStore();
+  const { brands, fetchingBrands, removeBrand, removing } = useBrandStore();
   const { openBrandModal } = useModalStore();
 
   if (fetchingBrands) return <BrandsTableLoader rowsCount={5} />;
@@ -96,8 +96,17 @@ const BrandsTable = () => {
                     <button
                       type="button"
                       className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-white text-gray-500 transition-all hover:border-red-100 hover:bg-red-50 hover:text-red-600 active:scale-95 cursor-pointer"
+                      onClick={() => removeBrand(brand.id)}
+                      disabled={removing.includes(brand.id)}
                     >
-                      <TrashIcon size={14} className="stroke-[2.2]" />
+                      {!removing.includes(brand.id) ? (
+                        <TrashIcon size={14} className="stroke-[2.2]" />
+                      ) : (
+                        <Loader2Icon
+                          size={14}
+                          className="stroke-[2.2] animate-spin"
+                        />
+                      )}
                     </button>
                   </div>
                 </td>
