@@ -3,6 +3,7 @@ import type { BrandState } from "../types/brand.types";
 import getErrorMessage from "../../../utils/error-handler";
 import * as brandService from "../service/brand.service";
 import { toast } from "react-toastify";
+import useModalStore from "../../ui/store/modal.store";
 
 const useBrandStore = create<BrandState>((set, get) => ({
   brands: [],
@@ -41,6 +42,7 @@ const useBrandStore = create<BrandState>((set, get) => ({
       set((state) => ({
         brands: [...state.brands, newBrand],
       }));
+      useModalStore.getState().closeBrandModal();
       toast.success("Brand added");
     } catch (error) {
       const message = getErrorMessage(error);
@@ -68,6 +70,7 @@ const useBrandStore = create<BrandState>((set, get) => ({
       set((state) => ({
         brands: state.brands.map((b) => (b.id === brandId ? updatedBrand : b)),
       }));
+      useModalStore.getState().closeBrandModal();
       toast.success("Brand updated");
     } catch (error) {
       const message = getErrorMessage(error);
