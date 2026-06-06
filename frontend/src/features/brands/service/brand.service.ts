@@ -7,7 +7,7 @@ export const fetchAllBrands = async (): Promise<Brand[]> => {
   return res.data.brands;
 };
 
-export const addBrand = async (inputs: BrandInput): Promise<Brand> => {
+export const addBrand = async (inputs: FormData): Promise<Brand> => {
   const res = await axios.post("/brands/admin", inputs);
 
   return res.data.newBrand;
