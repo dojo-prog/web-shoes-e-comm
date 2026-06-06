@@ -10,8 +10,8 @@ import { toast } from "react-toastify";
 import { ExtendedBrandInputSchema } from "../../../../schemas/brand";
 
 const BrandModal = () => {
-  const { addBrand, loading } = useBrandStore();
-  const { closeBrandModal } = useModalStore();
+  const { addBrand, updateBrand, loading } = useBrandStore();
+  const { brandModalType, selectedBrand, closeBrandModal } = useModalStore();
 
   const { formData, setFormData, handleChange, handleFileChange } = useForm({
     name: "",
@@ -20,6 +20,19 @@ const BrandModal = () => {
   const { name } = formData;
 
   const [logoPreview, setLogoPreview] = useState<string>("");
+
+  const typeMap = {
+    create: {
+      title: "Add New Brand",
+      btnTitle: "Create Brand",
+      action: addBrand,
+    },
+    update: {
+      title: "Update Brand",
+      btnTitle: "Update Brand",
+      action: updateBrand,
+    },
+  };
 
   const handleLogoSelection = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -54,8 +67,22 @@ const BrandModal = () => {
       return;
     }
 
-    addBrand(result.data);
+    if (brandModalType === "create") {
+      addBrand(result.data);
+    } else if (selectedBrand && brandModalType === "update") {
+      updateBrand(selectedBrand?.id, { ...selectedBrand, ...result.data });
+    }
   };
+
+  useEffect(() => {
+    if (brandModalType === "update" && selectedBrand) {
+      setFormData({
+        name: selectedBrand.name,
+      });
+
+      setLogoPreview(selectedBrand.logo_url ?? "");
+    }
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -76,7 +103,9 @@ const BrandModal = () => {
             <div className="h-11 w-11 bg-secondary/10 rounded-md flex items-center justify-center p-2">
               <PlusSquareIcon className="h-full text-secondary" />
             </div>
-            <h2 className="text-headline-md">Add New Brand</h2>
+            <h2 className="text-headline-md">
+              {typeMap[brandModalType].title}
+            </h2>
           </div>
           <button
             type="button"
@@ -155,7 +184,7 @@ const BrandModal = () => {
           />
           <CustomButton
             type="button"
-            title="Create Brand"
+            title={typeMap[brandModalType].btnTitle}
             titleStyles="text-white"
             loading={loading}
             onClick={handleSubmit}
