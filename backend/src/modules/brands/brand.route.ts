@@ -9,7 +9,7 @@ import {
 } from "./brand.controller";
 import multerUpload from "../../configs/multer";
 import validate from "../../middlewares/validation.middleware";
-import { BrandInputSchema } from "@web-shoes-e-comm/shared";
+import { ExtendedBrandInputSchema } from "../../schemas/brand";
 
 const router = express.Router();
 
@@ -18,16 +18,16 @@ router.post(
   "/admin",
   protectRoute,
   adminRoute,
-  validate(BrandInputSchema),
   multerUpload.single("logo"),
+  validate(ExtendedBrandInputSchema),
   createBrand,
 );
 router.put(
   "/admin/:brandId",
   protectRoute,
   adminRoute,
-  validate(BrandInputSchema),
   multerUpload.single("logo"),
+  validate(ExtendedBrandInputSchema),
   updateBrand,
 );
 router.delete("/admin/:brandId", protectRoute, adminRoute, deleteBrand);

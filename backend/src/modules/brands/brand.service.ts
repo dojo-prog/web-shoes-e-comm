@@ -1,8 +1,9 @@
-import { Brand, BrandInput, capitalize } from "@web-shoes-e-comm/shared";
+import { Brand } from "@web-shoes-e-comm/shared";
 import * as brandModel from "./brand.model";
 import AppError from "../../utils/AppError";
 import uploadImage from "../../storage/handlers/uploadImage";
 import deleteImage from "../../storage/handlers/deleteImage";
+import { BrandInput } from "../../schemas/brand";
 
 export const getAllBrands = async (): Promise<Brand[]> => {
   const brands = await brandModel.findAll();

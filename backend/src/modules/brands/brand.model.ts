@@ -1,5 +1,6 @@
-import { Brand, BrandInput } from "@web-shoes-e-comm/shared";
+import { Brand } from "@web-shoes-e-comm/shared";
 import db from "../../database/db";
+import { BrandInput } from "../../schemas/brand";
 
 export const findAll = async (): Promise<Brand[]> => {
   const result = await db.query(
