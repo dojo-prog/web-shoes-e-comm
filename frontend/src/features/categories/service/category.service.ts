@@ -8,7 +8,7 @@ export const fetchAllCategories = async (): Promise<Category[]> => {
 };
 
 export const addCategory = async (inputs: CategoryInput): Promise<Category> => {
-  const res = await axios.post("/categories", inputs);
+  const res = await axios.post("/categories/admin", inputs);
 
   return res.data.newCategory;
 };
@@ -17,11 +17,11 @@ export const updateCategory = async (
   categoryId: string,
   inputs: CategoryInput,
 ): Promise<Category> => {
-  const res = await axios.put(`/categories/${categoryId}`, inputs);
+  const res = await axios.put(`/categories/admin/${categoryId}`, inputs);
 
   return res.data.updatedCategory;
 };
 
 export const removeCategory = async (categoryId: string): Promise<void> => {
-  await axios.delete(`/categories/${categoryId}`);
+  await axios.delete(`/categories/admin/${categoryId}`);
 };
