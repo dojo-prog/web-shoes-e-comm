@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { ModalState } from "../types/modal.types";
 
-const useModalStore = create<ModalState>((set, get) => ({
+const useModalStore = create<ModalState>((set) => ({
   // Product
   productModalOpen: false,
   selectedProduct: null,
@@ -31,6 +31,22 @@ const useModalStore = create<ModalState>((set, get) => ({
   },
   closeBrandModal: () => {
     set({ selectedBrand: null, brandModalOpen: false });
+  },
+
+  // Category
+  categoryModalOpen: false,
+  categoryModalType: "create",
+  selectedCategory: null,
+
+  openCategoryModal: (type, category) => {
+    if (category) {
+      set({ selectedCategory: category });
+    }
+
+    set({ categoryModalType: type, categoryModalOpen: true });
+  },
+  closeCategoryModal: () => {
+    set({ selectedCategory: null, categoryModalOpen: false });
   },
 }));
 
