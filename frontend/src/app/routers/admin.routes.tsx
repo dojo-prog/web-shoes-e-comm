@@ -9,6 +9,7 @@ import AdminDashboard from "../../pages/admin/Dashboard/AdminDashboard";
 import AdminOrders from "../../pages/admin/Orders/AdminOrders";
 import AdminProducts from "../../pages/admin/Products/AdminProducts";
 import AdminBrands from "../../pages/admin/Brands/AdminBrands";
+import AdminCategories from "../../pages/admin/Category/AdminCategories";
 
 export const adminRoutes = [
   {
@@ -26,7 +27,7 @@ export const adminRoutes = [
   },
   {
     path: "/admin/categories",
-    element: <AdminProducts />,
+    element: <AdminCategories />,
     title: "Categories",
     Icon: ChartBarStacked,
   },
