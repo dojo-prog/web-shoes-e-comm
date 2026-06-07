@@ -23,7 +23,7 @@ const useCategoryStore = create<CategoryState>((set) => ({
       toast.error(message);
       console.error("fetchAllCategories error:", { error, message });
     } finally {
-      set({ fetchingCategories: true });
+      set({ fetchingCategories: false });
     }
   },
 
