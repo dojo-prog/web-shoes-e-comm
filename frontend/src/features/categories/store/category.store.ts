@@ -78,6 +78,9 @@ const useCategoryStore = create<CategoryState>((set) => ({
     try {
       await categoryService.removeCategory(categoryId);
       toast.success("Category removed");
+      set((state) => ({
+        categories: state.categories.filter((c) => c.id !== categoryId),
+      }));
     } catch (error) {
       const message = getErrorMessage(error);
 
